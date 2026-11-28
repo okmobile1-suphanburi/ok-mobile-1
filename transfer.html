@@ -2,31 +2,24 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ช่องทางการชำระเงิน - ร้านโอเค โมบาย</title>
+    <meta name="description" content="ช่องทางการชำระเงินอย่างเป็นทางการของร้านโอเค โมบาย ตลาดอู่ทอง โอนผ่านกสิกรไทยหรือสแกน PromptPay">
     <meta property="og:title" content="ร้านโอเค โมบาย - ช่องทางการชำระเงิน">
     <meta property="og:description" content="โอนเงินผ่านบัญชีธนาคารหรือสแกน QR PromptPay ร้านโอเคโมบาย ตลาดอู่ทอง">
     <meta property="og:image" content="assets/logo.jpg">
     <meta property="og:type" content="website">
     <meta name="theme-color" content="#0a0e1a">
-    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" type="image/jpeg" href="assets/logo.jpg">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="assets/logo.jpg">
 
-    <!--
-      Google Analytics 4 (optional)
-      แทนที่ G-XXXXXXXXXX ด้วย Measurement ID ของร้าน (ดูได้จาก analytics.google.com)
-      ถ้าไม่ต้องการเก็บสถิติ ลบ <script> สองแท็กนี้ออกได้เลย ระบบอื่นในหน้านี้จะไม่พังเพราะมีการเช็คก่อนเรียกใช้ gtag เสมอ
-    -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){ dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
-    </script>
+    <!-- Analytics ปิดไว้ (ยังไม่มี Measurement ID จริง) ถ้าจะใช้ ให้ใส่สคริปต์ GA4 ตรงนี้ พร้อมแจ้งนโยบายความเป็นส่วนตัว (PDPA) -->
+    <script>function gtag(){}</script>
 
     <style>
         :root {
@@ -201,7 +194,7 @@
             margin-bottom: 6px;
         }
         .title { font-size: 21px; font-weight: 700; margin: 0; color: var(--text-main); letter-spacing: 0.3px; }
-        .subtitle { color: var(--text-muted); font-size: 12.5px; font-weight: 300; margin-top: 5px; }
+        .subtitle { color: var(--text-muted); font-size: 13.5px; font-weight: 300; margin-top: 5px; }
 
         .body-content { padding: 0 22px; animation: fadeUp 0.6s ease 0.1s both; }
 
@@ -293,45 +286,6 @@
         }
         .btn-shot:active, .btn-copy-qr:active { background: rgba(212,168,67,0.1); }
 
-        .amount-panel { margin-top: 14px; text-align: left; }
-        .amount-row { display: flex; gap: 8px; }
-        .amount-input {
-            flex: 1; min-width: 0;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(212,168,67,0.3);
-            border-radius: 12px;
-            padding: 12px 12px;
-            color: var(--text-main);
-            font-family: 'Prompt', sans-serif;
-            font-size: 14px;
-        }
-        .amount-input::placeholder { color: var(--text-muted); }
-        .amount-input:focus { outline: none; border-color: var(--gold-bright); }
-        .btn-amount {
-            background: var(--gold);
-            color: var(--navy-deep); border: none; padding: 0 16px;
-            border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 13px;
-            font-family: 'Prompt', sans-serif;
-            transition: filter 0.15s ease;
-            white-space: nowrap;
-        }
-        .btn-amount:active { filter: brightness(0.92); }
-        .amount-badge {
-            display: none;
-            align-items: center; justify-content: center; gap: 8px;
-            background: rgba(61,220,132,0.1);
-            border: 1px solid rgba(61,220,132,0.35);
-            color: var(--success);
-            border-radius: 10px;
-            padding: 8px 10px;
-            font-size: 12px;
-            margin-bottom: 10px;
-        }
-        .amount-badge button {
-            background: none; border: none; color: var(--success); opacity: 0.75;
-            cursor: pointer; font-size: 12px; text-decoration: underline;
-            font-family: 'Prompt', sans-serif;
-        }
 
         .toast-container {
             position: fixed;
@@ -447,6 +401,177 @@
             .number-text { font-size: 19px; }
             .contact-dashboard { grid-template-columns: 1fr; }
         }
+
+        .shop-info {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border: 1px solid rgba(212,168,67,0.16);
+            border-radius: 16px;
+            background: rgba(255,255,255,0.025);
+        }
+        .shop-info h2 {
+            margin: 0 0 10px 0;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--gold-bright);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .shop-info dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; line-height: 1.6; }
+        .shop-info .map-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; color: var(--gold-bright); text-decoration: none; min-height: 32px; }
+        .shop-info dt { color: var(--text-muted); font-weight: 300; }
+        .shop-info dd { margin: 0; color: var(--text-main); font-weight: 400; }
+        @media (max-width: 420px) {
+            .shop-info dl { grid-template-columns: 1fr; gap: 0; }
+            .shop-info dd { margin-bottom: 8px; }
+        }
+        @media (min-width: 900px) { .shop-info { max-width: 480px; margin-left: auto; margin-right: auto; } }
+
+        .scam-alert {
+            margin-top: 18px;
+            padding: 16px;
+            border: 1.5px solid rgba(240,138,110,0.55);
+            border-left: 5px solid #f08a6e;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(240,138,110,0.14), rgba(240,138,110,0.06));
+        }
+        .scam-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .scam-head > i { font-size: 22px; color: #f08a6e; }
+        .scam-head h2 { margin: 0; font-size: 18px; font-weight: 700; color: #ffb199; }
+        .scam-head p { margin: 2px 0 0 0; font-size: 13px; color: var(--text-muted); }
+        .scam-alert ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+        .scam-alert li { display: flex; gap: 11px; align-items: flex-start; font-size: 14px; line-height: 1.6; color: #e9e4d8; }
+        .scam-alert li > i { color: #f08a6e; margin-top: 4px; width: 18px; text-align: center; flex-shrink: 0; }
+        .scam-alert li b { color: #fff; font-weight: 600; }
+        @media (min-width: 900px) { .scam-alert { padding: 22px 26px; } .scam-alert ul { grid-template-columns: repeat(3, 1fr); gap: 18px; } .scam-alert li { flex-direction: column; gap: 6px; } .scam-alert li > i { margin-top: 0; text-align: left; } }
+
+        /* Scam alert attention effects (disabled automatically for reduced-motion users) */
+        .scam-alert { position: relative; overflow: hidden; animation: scamGlow 2.8s ease-in-out infinite; }
+        .scam-alert::after {
+            content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 35%;
+            background: linear-gradient(100deg, transparent, rgba(255,255,255,0.09), transparent);
+            transform: skewX(-20deg); pointer-events: none;
+            animation: scamSweep 5s ease-in-out infinite;
+        }
+        .scam-head > i { display: inline-block; transform-origin: 50% 80%; animation: scamIcon 4s ease-in-out infinite; }
+        @keyframes scamGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(240,138,110,0), 0 0 16px rgba(240,138,110,0.10); }
+            50% { box-shadow: 0 0 0 3px rgba(240,138,110,0.12), 0 0 30px rgba(240,138,110,0.30); }
+        }
+        @keyframes scamSweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+        @keyframes scamIcon {
+            0%, 84%, 100% { transform: rotate(0); filter: drop-shadow(0 0 0 rgba(240,138,110,0)); }
+            88% { transform: rotate(-14deg); filter: drop-shadow(0 0 8px rgba(240,138,110,0.8)); }
+            92% { transform: rotate(12deg); }
+            96% { transform: rotate(-6deg); }
+        }
+
+        /* Scam pop-up (auto-closes after 10s, every page load) */
+        .alert-modal {
+            position: fixed; inset: 0; z-index: 10000;
+            display: flex; align-items: center; justify-content: center; padding: 20px;
+            background: rgba(5,8,16,0.74); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+            opacity: 0; transition: opacity 0.25s ease;
+        }
+        .alert-modal[hidden] { display: none; }
+        .alert-modal.show { opacity: 1; }
+        .alert-modal__card {
+            position: relative; overflow: hidden; width: 100%; max-width: 360px; text-align: center;
+            padding: 26px 22px 24px;
+            background: linear-gradient(180deg, #1b2440 0%, #11182b 100%);
+            border: 1.5px solid rgba(240,138,110,0.6); border-radius: 22px;
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 36px rgba(240,138,110,0.22);
+            transform: translateY(14px) scale(0.96); transition: transform 0.3s ease;
+        }
+        .alert-modal.show .alert-modal__card { transform: none; }
+        .alert-modal__icon { font-size: 40px; color: #f08a6e; margin-bottom: 8px; }
+        .alert-modal h2 { margin: 0 0 10px 0; font-size: 22px; font-weight: 700; color: #ffb199; }
+        .alert-modal p { margin: 0 0 18px 0; font-size: 14.5px; line-height: 1.7; color: #e9e4d8; }
+        .alert-modal p b { color: #fff; font-weight: 600; }
+        .alert-modal__btn {
+            width: 100%; min-height: 48px; border: none; border-radius: 12px; cursor: pointer;
+            background: var(--gold); color: var(--navy-deep); font-family: 'Prompt', sans-serif; font-size: 15px; font-weight: 600;
+        }
+        .alert-modal__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(240,138,110,0.18); }
+        .alert-modal__bar span { display: block; height: 100%; width: 100%; background: #f08a6e; transform-origin: left; animation: scamCountdown 10s linear forwards; }
+        @keyframes scamCountdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+        /* Contact buttons live inside the bank panel */
+        .panel-sub { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(212,168,67,0.18); }
+        .panel-sub-title { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13.5px; font-weight: 500; color: var(--gold-bright); }
+        .panel-sub .contact-dashboard { max-width: none; margin: 12px 0 0 0; }
+        .panel-sub-note { margin-top: 10px; text-align: center; font-size: 12.5px; color: var(--text-muted); }
+
+        /* ===================== Contact buttons ===================== */
+        .contact-dashboard { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+        .contact-card { flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px; padding: 6px 12px; min-height: 46px; border-radius: 12px; text-align: left; }
+        .contact-card .cc-ico { flex: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .contact-card .cc-text { min-width: 0; display: flex; flex-direction: column; line-height: 1.3; font-family: 'Prompt', sans-serif; }
+        .contact-card .cc-text b { font-weight: 600; font-size: 13.5px; }
+        .contact-card .cc-text small { font-size: 12px; font-weight: 300; opacity: 0.9; white-space: nowrap; }
+        .contact-card.line { background: linear-gradient(135deg, #07a84a, #05803a); border-color: transparent; color: #fff; box-shadow: 0 4px 12px rgba(6,199,85,0.18); }
+        .contact-card.line .cc-ico { background: #fff; }
+        .contact-card.line .cc-ico i { color: #06C755; font-size: 18px; }
+        .contact-card.phone { background: rgba(212,168,67,0.08); border: 1px solid rgba(212,168,67,0.45); }
+        .contact-card.phone .cc-ico { background: rgba(212,168,67,0.18); }
+        .contact-card.phone .cc-ico i { color: var(--gold-bright); font-size: 14px; }
+        .contact-card.phone .cc-text small { font-variant-numeric: tabular-nums; }
+
+        /* ===================== Readability & all-screen support ===================== */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        body { line-height: 1.7; }
+        /* Thai must not be letter-spaced: it splits tone marks from their letters and hurts reading */
+        .label, .title, .subtitle, .qr-caption, .footer-note { letter-spacing: 0; }
+        .title { line-height: 1.4; text-wrap: balance; }
+        /* phrase chunks: wrap between phrases, never in the middle of one */
+        .nb { display: inline-block; max-width: 100%; }
+        .line { display: block; }
+        .notice > span, .scam-alert li > span { min-width: 0; flex: 1; }
+        .scam-alert li, .notice, .alert-modal p, .shop-info dd, .subtitle, .footer-note { text-wrap: pretty; overflow-wrap: break-word; }
+        .alert-modal p .line { text-wrap: balance; }
+        .scam-alert li { font-size: clamp(13.5px, 3.7vw, 15px); }
+        .alert-modal p { font-size: clamp(14px, 3.9vw, 15.5px); }
+        .alert-modal__card { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+        .qr-actions { flex-wrap: wrap; }
+        .btn-shot, .btn-copy-qr { flex: 1 1 110px; }
+        .number-text { white-space: nowrap; }
+
+        @media (max-width: 380px) {
+            body { padding: 14px 10px; }
+            .body-content { padding: 0 14px; }
+            .panel { padding: 14px; }
+            .scam-alert { padding: 14px; }
+            .shop-info { padding: 12px 14px; }
+            .alert-modal { padding: 14px; }
+            .alert-modal__card { padding: 22px 16px 22px; }
+        }
+        @media (max-height: 500px) and (orientation: landscape) {
+            .alert-modal__icon { display: none; }
+            .alert-modal h2 { font-size: 18px; margin-bottom: 6px; }
+            .alert-modal p { margin-bottom: 12px; }
+        }
+
+        /* ===================== Refinements ===================== */
+        body { font-family: 'Prompt', 'Kanit', 'Noto Sans Thai', sans-serif; min-height: 100vh; min-height: 100dvh; }
+        .eyebrow, .label { font-size: 12px; }
+        .qr-caption { font-size: 13px; }
+        .notice { font-size: 13px; }
+        .footer-note { font-size: 12px; }
+        .icon-btn, .install-btn { height: 44px; font-size: 13.5px; }
+        .btn-shot, .btn-copy-qr { font-size: 13.5px; padding: 14px 8px; }
+        .btn-copy { min-height: 48px; }
+        .contact-card span { font-size: 13.5px; }
+        .contact-card { min-height: 46px; }
+        .number-text { font-variant-numeric: tabular-nums; user-select: all; }
+        .btn-home { text-decoration: none; }
+        :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+        @media (hover: hover) {
+            .btn-copy:hover, .btn-home:hover { filter: brightness(1.08); }
+            .btn-shot:hover, .btn-copy-qr:hover, .icon-btn:hover, .install-btn:hover { background: rgba(212,168,67,0.1); }
+            .contact-card:hover { border-color: rgba(212,168,67,0.4); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 <body>
@@ -463,11 +588,11 @@
 
         <div class="header">
             <div class="logo-wrapper">
-                <img src="assets/logo.jpg" alt="OK Mobile" loading="lazy">
+                <img src="assets/logo.jpg" alt="โลโก้ร้านโอเค โมบาย" width="92" height="92">
             </div>
             <div class="eyebrow">Official Payment</div>
             <h1 class="title">ร้านโอเค โมบาย</h1>
-            <div class="subtitle">ตลาดอู่ทอง · ช่องทางการชำระเงิน</div>
+            <div class="subtitle"><span class="nb">ตลาดอู่ทอง</span> <span class="nb">ช่องทางการชำระเงิน</span></div>
         </div>
 
         <div class="body-content">
@@ -481,42 +606,44 @@
                             <i class="fas fa-building-columns"></i>
                             <span>ธนาคารกสิกรไทย</span>
                         </div>
-                        <div class="acc-name-value">ชื่อบัญชี : <b>ร้านโอเคโมบาย</b></div>
+                        <div class="acc-name-value">ชื่อบัญชี : <b>โอเคโมบาย</b></div>
                         <div class="number-box">
-                            <div class="number-text">175-139-8588</div>
+                            <div class="number-text" data-account="1751398588">175-139-8588</div>
                         </div>
                         <button class="btn-copy" onclick="copyAccount()">
                             <i class="far fa-copy"></i> คัดลอกเลขบัญชี
                         </button>
+                        <div class="panel-sub">
+                            <div class="panel-sub-title"><i class="fas fa-receipt"></i> โอนแล้ว ส่งสลิปให้ร้าน</div>
+                            <div class="contact-dashboard">
+                <a href="https://line.me/ti/p/@661qazoc" class="contact-card line" onclick="trackEvent('contact_line')">
+                    <span class="cc-ico"><i class="fab fa-line"></i></span>
+                    <span class="cc-text"><b>แจ้งทาง LINE</b><small>ส่งสลิป / สอบถาม</small></span>
+                </a>
+                <a href="tel:0946613961" class="contact-card phone" onclick="trackEvent('contact_phone')">
+                    <span class="cc-ico"><i class="fas fa-phone"></i></span>
+                    <span class="cc-text"><b>โทรหาร้าน</b><small>094-661-3961</small></span>
+                </a>
+            </div>
+                            <div class="panel-sub-note"><span class="nb">ตอบกลับ</span> <span class="nb">9:00 - 20:00 น.</span> <span class="nb">ทุกวัน</span></div>
+                        </div>
                     </div>
                 </div>
 
                 <div class="payment-col">
                     <span class="label"><i class="fas fa-qrcode"></i> สแกน QR เพื่อโอนเงิน</span>
                     <div class="panel qr-section">
-                        <div class="amount-badge" id="amount-badge">
-                            <i class="fas fa-circle-check"></i>
-                            <span id="amount-badge-text"></span>
-                            <button onclick="resetQR()">รีเซ็ต</button>
-                        </div>
                         <div class="qr-box" id="qr-target">
-                            <img src="assets/qr.png" alt="QR PromptPay ร้านโอเคโมบาย" crossorigin="anonymous" loading="lazy" id="qr-static-img"
+                            <img src="assets/qr.png" alt="QR PromptPay ร้านโอเคโมบาย" crossorigin="anonymous" width="176" height="176" id="qr-static-img"
                                  onerror="this.style.display='none'; this.insertAdjacentHTML('afterend', '<p style=\'color:#e07a5f;font-size:12.5px;\'>โหลด QR ไม่สำเร็จ กรุณาติดต่อทาง LINE หรือโทร</p>')">
                         </div>
-                        <div class="qr-caption">PromptPay · ร้านโอเคโมบาย</div>
+                        <div class="qr-caption">PromptPay · โอเคโมบาย</div>
 
-                        <div class="amount-panel" id="amount-panel" style="display:none;">
-                            <div class="amount-row">
-                                <input type="number" inputmode="decimal" min="1" step="0.01" class="amount-input" id="amount-input" placeholder="ระบุยอดเงิน เช่น 500">
-                                <button class="btn-amount" onclick="generateAmountQR()">สร้าง QR</button>
-                            </div>
-                        </div>
-
-                        <div class="qr-actions" style="margin-top:12px;">
-                            <button class="btn-shot" onclick="captureQROnly()">
+                        <div class="qr-actions">
+                            <button class="btn-shot" onclick="captureQROnly(this)">
                                 <i class="fas fa-camera"></i> บันทึกรูป
                             </button>
-                            <button class="btn-copy-qr" onclick="copyQRImage()">
+                            <button class="btn-copy-qr" onclick="copyQRImage(this)">
                                 <i class="far fa-copy"></i> คัดลอกรูป
                             </button>
                         </div>
@@ -524,50 +651,51 @@
                 </div>
             </div>
 
-            <div class="notice">
-                <i class="fas fa-circle-info"></i>
-                <span>กรุณาส่งสลิปยืนยันการโอนทาง LINE หรือโทรแจ้งหลังโอนทุกครั้ง เพื่อความรวดเร็วในการตรวจสอบ</span>
-            </div>
-
-            <div class="notice" style="border-color: rgba(224,122,95,0.35); background: rgba(224,122,95,0.07);">
-                <i class="fas fa-shield-halved" style="color:#e07a5f;"></i>
-                <span>กรุณาตรวจสอบชื่อบัญชีให้ตรงกับ <b style="color:var(--text-main);">"ร้านโอเคโมบาย"</b> ก่อนโอนทุกครั้ง ร้านไม่มีบัญชีอื่นนอกเหนือจากนี้</span>
-            </div>
-
-            <div class="notice">
-                <i class="fas fa-clock"></i>
-                <span>ตอบกลับ LINE และโทรศัพท์ในเวลาทำการ 9:00 - 20:00 น. ทุกวัน</span>
-            </div>
-
-            <div class="contact-dashboard">
-                <a href="https://line.me/ti/p/@661qazoc" class="contact-card line" onclick="trackEvent('contact_line')">
-                    <i class="fab fa-line"></i>
-                    <span>แจ้งทาง LINE</span>
-                </a>
-                <a href="tel:0946613961" class="contact-card phone" onclick="trackEvent('contact_phone')">
-                    <i class="fas fa-phone-alt"></i>
-                    <span>094-661-3961</span>
-                </a>
-            </div>
-
-            <a href="https://www.google.com/maps/search/?api=1&query=ร้านโอเคโมบาย+ตลาดอู่ทอง" target="_blank" rel="noopener" class="contact-card" style="display:flex; flex-direction:row; justify-content:center; margin-top:10px; padding:13px;" onclick="trackEvent('view_map')">
-                <i class="fas fa-location-dot" style="color:var(--gold-bright); font-size:15px;"></i>
-                <span>ดูแผนที่ร้าน / เดินทางมาที่ร้าน</span>
-            </a>
+            <section class="scam-alert" role="note" aria-label="คำเตือนมิจฉาชีพ">
+                <div class="scam-head">
+                    <i class="fas fa-triangle-exclamation"></i>
+                    <div>
+                        <h2>ระวังมิจฉาชีพ</h2>
+                    </div>
+                </div>
+                <ul>
+                    <li><i class="fas fa-user-check"></i><span><span class="nb">ชื่อบัญชีในแอปธนาคาร</span> <span class="nb">ต้องเป็น</span> <b class="nb">"โอเคโมบาย"</b> <span class="nb">เท่านั้น</span> <span class="nb">ถ้าไม่ตรง</span> <b class="nb">หยุดโอนทันที</b></span></li>
+                    <li><i class="fas fa-key"></i><span><b class="nb">ร้านไม่เคยขอรหัส OTP</b> <span class="nb">หรือรหัสผ่านแอปธนาคาร</span></span></li>
+                    <li><i class="fas fa-phone-slash"></i><span><b class="nb">ร้านไม่เปลี่ยนเลขบัญชี</b> <span class="nb">ทางโทรศัพท์หรือข้อความ</span> <span class="nb">เลขที่ถูกต้องมีเฉพาะในหน้านี้</span></span></li>
+                </ul>
+            </section>
 
             <a href="https://okmobile-suphanburi.com/" class="btn-home" style="text-decoration:none;" onclick="trackEvent('go_home')">
                 <i class="fas fa-house-chimney"></i> กลับสู่หน้าหลัก
             </a>
 
-            <div class="footer-note">ร้านโอเค โมบาย ตลาดอู่ทอง · จำหน่าย-รับซ่อม-รับเทิร์นมือถือทุกรุ่น</div>
+            <section class="shop-info" aria-label="ข้อมูลผู้ประกอบการ">
+                <h2><i class="fas fa-store"></i> ร้านโอเค โมบาย · ข้อมูลผู้ประกอบการ</h2>
+                <dl>
+                    <dt>ทะเบียนพาณิชย์</dt>
+                    <dd><span class="nb">จดทะเบียนพาณิชย์แล้ว</span> <span class="nb">เมื่อ 4 มกราคม 2564</span> <span class="nb">เทศบาลตำบลอู่ทอง</span></dd>
+                    <dt>ที่ตั้ง</dt>
+                    <dd><span class="nb">190 หมู่ 6</span> <span class="nb">ตำบลอู่ทอง</span> <span class="nb">อำเภออู่ทอง</span> <span class="nb">จังหวัดสุพรรณบุรี</span> <span class="nb">72160</span><br><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=ร้านโอเคโมบาย+ตลาดอู่ทอง" target="_blank" rel="noopener" onclick="trackEvent('view_map')"><i class="fas fa-location-dot"></i> ดูแผนที่ร้าน</a></dd>
+                </dl>
+            </section>
+
+            <div class="footer-note"><span class="nb">จำหน่าย-รับซ่อม-รับเทิร์นมือถือทุกรุ่น</span> <span class="nb">ตลาดอู่ทอง</span></div>
         </div>
     </div>
 
-    <div class="toast-container" id="toast-container"></div>
+    <div class="alert-modal" id="alert-modal" role="dialog" aria-modal="true" aria-labelledby="alert-title" hidden onclick="if(event.target===this)closeScamModal()">
+        <div class="alert-modal__card">
+            <div class="alert-modal__icon"><i class="fas fa-triangle-exclamation"></i></div>
+            <h2 id="alert-title">ระวังมิจฉาชีพ</h2>
+            <p><span class="line"><span class="nb">ก่อนโอน</span> <span class="nb">ชื่อบัญชีในแอปธนาคาร</span> <span class="nb">ต้องเป็น</span> <b class="nb">"โอเคโมบาย"</b> <span class="nb">เท่านั้น</span></span><span class="line"><span class="nb">ร้านไม่เคยขอรหัส OTP</span> <span class="nb">และไม่เปลี่ยนเลขบัญชี</span> <span class="nb">ทางโทรศัพท์</span></span></p>
+            <button type="button" class="alert-modal__btn" id="alert-modal-btn" onclick="closeScamModal()">รับทราบ</button>
+            <div class="alert-modal__bar"><span></span></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
     <script>
         /* ===================== Analytics (optional) ===================== *
          * Fires only if the GA4 snippet in <head> loaded successfully.
@@ -588,7 +716,9 @@
             const icons = { success: 'fa-circle-check', error: 'fa-circle-exclamation', info: 'fa-circle-info' };
             const toast = document.createElement('div');
             toast.className = 'toast ' + type;
-            toast.innerHTML = '<i class="fas ' + (icons[type] || icons.info) + '"></i><span>' + message + '</span>';
+            const ico = document.createElement('i'); ico.className = 'fas ' + (icons[type] || icons.info);
+            const txt = document.createElement('span'); txt.textContent = message;
+            toast.append(ico, txt);
             container.appendChild(toast);
 
             requestAnimationFrame(() => toast.classList.add('show'));
@@ -612,13 +742,15 @@
                 navigator.clipboard.writeText(window.location.href).then(() => {
                     showToast('คัดลอกลิงก์แล้ว', 'success');
                 }).catch(() => showToast('คัดลอกลิงก์ไม่สำเร็จ', 'error'));
+            } else {
+                showToast('กรุณาคัดลอกลิงก์จากแถบที่อยู่เว็บเพื่อแชร์', 'info', 3500);
             }
         }
 
         function copyAccount() {
             const btn = document.querySelector('.btn-copy');
             const originalText = btn.innerHTML;
-            const accountNumber = "1751398588";
+            const accountNumber = document.querySelector('[data-account]').dataset.account;
 
             function showSuccess() {
                 btn.innerHTML = '<i class="fas fa-check"></i> คัดลอกเรียบร้อย';
@@ -651,9 +783,43 @@
             }
         }
 
-        function captureQROnly() {
+        /* ===================== Shop name under the saved / copied QR image ===================== */
+        function addQRCaption(qrCanvas) {
+            const label = 'โอเคโมบาย · PromptPay';
+            const draw = () => {
+                try {
+                    const w = qrCanvas.width, h = qrCanvas.height;
+                    const capH = Math.round(w * 0.2);
+                    const out = document.createElement('canvas');
+                    out.width = w; out.height = h + capH;
+                    const ctx = out.getContext('2d');
+                    ctx.fillStyle = '#fdfcf9';
+                    ctx.fillRect(0, 0, out.width, out.height);
+                    ctx.drawImage(qrCanvas, 0, 0);
+                    const fam = "'Prompt','Kanit','Noto Sans Thai',sans-serif";
+                    let size = Math.round(w * 0.075);
+                    ctx.font = '600 ' + size + 'px ' + fam;
+                    while (ctx.measureText(label).width > w * 0.9 && size > 10) {
+                        size -= 2;
+                        ctx.font = '600 ' + size + 'px ' + fam;
+                    }
+                    ctx.fillStyle = '#0a0e1a';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(label, w / 2, h + capH * 0.42);
+                    return out;
+                } catch (e) {
+                    return qrCanvas; // never block saving because of the caption
+                }
+            };
+            const ready = (document.fonts && document.fonts.load)
+                ? document.fonts.load('600 40px Prompt', label).catch(() => {})
+                : Promise.resolve();
+            return Promise.resolve(ready).then(draw);
+        }
+
+        function captureQROnly(btn) {
             const target = document.getElementById('qr-target');
-            const btn = event.currentTarget;
             const originalText = btn.innerHTML;
 
             btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i>';
@@ -664,7 +830,7 @@
                 backgroundColor: "#fdfcf9",
                 useCORS: true,
                 logging: false,
-            }).then(canvas => {
+            }).then(addQRCaption).then(canvas => {
                 canvas.toBlob((blob) => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
@@ -719,9 +885,8 @@
         }
 
         /* ===================== Copy QR image to clipboard ===================== */
-        function copyQRImage() {
+        function copyQRImage(btn) {
             const target = document.getElementById('qr-target');
-            const btn = event.currentTarget;
             const originalText = btn.innerHTML;
 
             if (!navigator.clipboard || !window.ClipboardItem) {
@@ -737,7 +902,7 @@
                 backgroundColor: "#fdfcf9",
                 useCORS: true,
                 logging: false,
-            }).then(canvas => {
+            }).then(addQRCaption).then(canvas => {
                 canvas.toBlob(async (blob) => {
                     btn.innerHTML = originalText;
                     btn.disabled = false;
@@ -762,141 +927,31 @@
             });
         }
 
-        /* ===================== Dynamic PromptPay QR (with amount) =====================
-         * Reads the EMVCo payload already encoded in assets/qr.png, then rebuilds a new
-         * QR with the transaction-amount field (tag 54) filled in and the checksum (tag 63)
-         * recalculated. If the static QR can't be decoded for any reason, this feature
-         * quietly disables itself and the page keeps working exactly as before.        */
-        let basePromptPayPayload = null;
-
-        function crc16ccitt(str) {
-            let crc = 0xFFFF;
-            for (let i = 0; i < str.length; i++) {
-                crc ^= str.charCodeAt(i) << 8;
-                for (let j = 0; j < 8; j++) {
-                    crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
-                    crc &= 0xFFFF;
-                }
-            }
-            return crc.toString(16).toUpperCase().padStart(4, '0');
+        /* ===================== Scam warning pop-up ===================== */
+        let scamTimer = null;
+        let scamPrevFocus = null;
+        function closeScamModal() {
+            const m = document.getElementById('alert-modal');
+            if (!m || m.hidden) return;
+            clearTimeout(scamTimer);
+            m.classList.remove('show');
+            setTimeout(() => { m.hidden = true; }, 250);
+            if (scamPrevFocus && scamPrevFocus.focus) scamPrevFocus.focus();
         }
-
-        function parseTLV(payload) {
-            // The payload always ends with the CRC field itself: "63" + "04" + 4-char checksum
-            // (8 characters total). Strip it off first so it isn't parsed as a normal field -
-            // it gets recalculated and re-appended by buildAmountPayload() instead.
-            const body = payload.slice(0, payload.length - 8);
-            const fields = [];
-            let i = 0;
-            while (i < body.length) {
-                const id = body.substr(i, 2);
-                const len = parseInt(body.substr(i + 2, 2), 10);
-                const value = body.substr(i + 4, len);
-                fields.push({ id, value });
-                i += 4 + len;
-            }
-            return fields;
+        function showScamModal() {
+            const m = document.getElementById('alert-modal');
+            if (!m) return;
+            setTimeout(() => {
+                scamPrevFocus = document.activeElement;
+                m.hidden = false;
+                requestAnimationFrame(() => m.classList.add('show'));
+                document.getElementById('alert-modal-btn').focus();
+                trackEvent('scam_popup_shown');
+                scamTimer = setTimeout(closeScamModal, 10000);
+            }, 600);
         }
-
-        function buildTLV(fields) {
-            return fields.map(f => f.id + String(f.value.length).padStart(2, '0') + f.value).join('');
-        }
-
-        function buildAmountPayload(basePayload, amount) {
-            const fields = parseTLV(basePayload).filter(f => f.id !== '54'); // drop old amount if any
-            const amountStr = amount.toFixed(2);
-
-            // Field 54 (Transaction Amount) belongs right after field 53 (Currency),
-            // and point-of-initiation (field 01) should read "12" (dynamic) instead of "11" (static).
-            const out = [];
-            let inserted = false;
-            for (const f of fields) {
-                if (f.id === '01') { out.push({ id: '01', value: '12' }); continue; }
-                out.push(f);
-                if (f.id === '53') { out.push({ id: '54', value: amountStr }); inserted = true; }
-            }
-            if (!inserted) out.push({ id: '54', value: amountStr });
-
-            const withoutCRC = buildTLV(out) + '6304';
-            const crc = crc16ccitt(withoutCRC);
-            return withoutCRC + crc;
-        }
-
-        function initDynamicQR() {
-            if (typeof jsQR === 'undefined' || typeof QRCode === 'undefined') return;
-            const img = document.getElementById('qr-static-img');
-            if (!img) return;
-
-            const decode = () => {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = img.naturalWidth;
-                    canvas.height = img.naturalHeight;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0);
-                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-                    const result = jsQR(imgData.data, imgData.width, imgData.height);
-                    if (result && result.data && result.data.length > 20) {
-                        basePromptPayPayload = result.data;
-                        document.getElementById('amount-panel').style.display = 'block';
-                    }
-                } catch (err) {
-                    // CORS-tainted canvas or decode failure - feature just stays hidden.
-                    console.warn('Dynamic QR unavailable:', err);
-                }
-            };
-
-            if (img.complete && img.naturalWidth > 0) decode();
-            else img.addEventListener('load', decode);
-        }
-
-        function generateAmountQR() {
-            const input = document.getElementById('amount-input');
-            const amount = parseFloat(input.value);
-
-            if (!basePromptPayPayload) {
-                showToast('ยังไม่พร้อมใช้งานฟีเจอร์นี้ กรุณาระบุยอดแล้วแจ้งทาง LINE แทน', 'error', 3500);
-                return;
-            }
-            if (!amount || amount <= 0) {
-                showToast('กรุณาระบุยอดเงินให้ถูกต้อง', 'error');
-                return;
-            }
-
-            try {
-                const payload = buildAmountPayload(basePromptPayPayload, amount);
-                const target = document.getElementById('qr-target');
-                target.innerHTML = '';
-                new QRCode(target, {
-                    text: payload,
-                    width: 176,
-                    height: 176,
-                    colorDark: '#0a0e1a',
-                    colorLight: '#fdfcf9',
-                    correctLevel: QRCode.CorrectLevel.M
-                });
-
-                const badge = document.getElementById('amount-badge');
-                document.getElementById('amount-badge-text').textContent =
-                    'ระบุยอด ฿' + amount.toLocaleString('th-TH', { minimumFractionDigits: 2 });
-                badge.style.display = 'flex';
-
-                showToast('สร้าง QR ระบุยอดเงินแล้ว', 'success');
-                trackEvent('generate_amount_qr', { value: amount });
-            } catch (err) {
-                console.error('Amount QR generation failed:', err);
-                showToast('สร้าง QR ไม่สำเร็จ กรุณาลองใหม่', 'error');
-            }
-        }
-
-        function resetQR() {
-            const target = document.getElementById('qr-target');
-            target.innerHTML = '<img src="assets/qr.png" alt="QR PromptPay ร้านโอเคโมบาย" crossorigin="anonymous" id="qr-static-img">';
-            document.getElementById('amount-badge').style.display = 'none';
-            document.getElementById('amount-input').value = '';
-        }
-
-        document.addEventListener('DOMContentLoaded', initDynamicQR);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeScamModal(); });
+        document.addEventListener('DOMContentLoaded', showScamModal);
 
         /* ===================== Add to Home Screen ===================== */
         let deferredInstallPrompt = null;
