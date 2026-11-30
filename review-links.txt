@@ -1,4 +1,5 @@
 # วางลิงก์โพสต์ Facebook ที่ต้องการโชว์ บรรทัดละ 1 ลิงก์
 # บรรทัดที่ขึ้นต้นด้วย # คือหมายเหตุ ระบบจะข้ามให้
 # โพสต์ที่อยู่บนสุดจะแสดงก่อน
-https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fpermalink.php%3Fstory_fbid%3Dpfbid0oHpwgzxUjtifdKz4UnKPBuF2ZTbsnK5TnscfwhLU1QcNjUTduDPrAqZQovcv4J6Rl%26id%3D61566120762780
+# ถ้ากล่องสั้นหรือยาวเกินไป ใส่ความสูงต่อท้ายได้ เช่น  ลิงก์ | 600
+https://www.facebook.com/permalink.php?story_fbid=pfbid0oHpwgzxUjtifdKz4UnKPBuF2ZTbsnK5TnscfwhLU1QcNjUTduDPrAqZQovcv4J6Rl&id=61566120762780

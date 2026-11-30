@@ -237,16 +237,16 @@ document.querySelectorAll('.js-line').forEach(a => a.href = CONFIG.LINE_URL);
 document.querySelectorAll('.js-fb').forEach(a => a.href = CONFIG.FB_PAGE_URL);
 if (CONFIG.PHONE) document.querySelectorAll('.js-call').forEach(a => { a.href = 'tel:' + CONFIG.PHONE.replace(/\D/g,''); a.hidden = false; });
 
-/* โพสต์เด่น (ฝังจาก review-links.txt) */
-function renderFeatured(urls) {
-  if (!urls.length) return false;
-  const w = Math.min(500, Math.max(350, window.innerWidth - 56));
-  $('rail').innerHTML = urls.map(u => '<div style="width:' + (w + 28) + 'px"><div class="fb-post" data-href="' + esc(u) + '" data-width="' + w + '" data-show-text="true"></div></div>').join('');
+/* โพสต์เด่น (ฝังจาก review-links.txt) ใช้ iframe ของ Facebook โดยตรง */
+function renderFeatured(items) {
+  if (!items.length) return false;
+  const w = Math.min(500, Math.max(320, window.innerWidth - 56));
+  $('rail').innerHTML = items.map(it =>
+    '<div style="width:' + (w + 28) + 'px"><iframe loading="lazy" title="โพสต์จากเพจ Facebook" ' +
+    'src="https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(it.url) + '&show_text=true&width=' + w + '" ' +
+    'width="' + w + '" height="' + it.h + '" style="border:none;overflow:hidden;display:block;border-radius:10px;background:#fff" scrolling="no" frameborder="0" allowfullscreen="true" ' +
+    'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>').join('');
   $('featured').hidden = false;
-  const s = document.createElement('script');
-  s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
-  s.src = 'https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v19.0';
-  document.body.appendChild(s);
   return true;
 }
 
@@ -302,7 +302,10 @@ Promise.all([
   fetch('review-links.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
   fetch('posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([txt, posts]) => {
-  const urls = txt.split(/\r?\n/).map(l => l.trim()).filter(l => /^https?:\/\//.test(l));
+  const urls = txt.split(/\r?\n/).map(l => l.trim()).filter(l => /^https?:\/\//.test(l)).map(l => {
+    const [u, h] = l.split(/\s+\|\s*|\s+/);   // รูปแบบ: ลิงก์  หรือ  ลิงก์ | ความสูง
+    return { url: u, h: parseInt(h, 10) || 740 };
+  });
   const hasFeatured = renderFeatured(urls);
   all = (Array.isArray(posts) ? posts : []).filter(p => p && p.message).sort((a, b) => new Date(b.date) - new Date(a.date));
   view = all;
