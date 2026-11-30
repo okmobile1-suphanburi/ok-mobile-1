@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1322">
+<title>ผลงานซ่อมมือถือ | โอเค โมบาย อู่ทอง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1322; --panel:#111c31; --panel-2:#17243d; --line:rgba(255,255,255,.1);
+  --text:#eef1f7; --muted:#9ba8c0; --gold:#e6b94d; --gold-ink:#2a1d00; --line-green:#06c755;
+  --display:'Mitr','IBM Plex Sans Thai',sans-serif; --body:'IBM Plex Sans Thai',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font:400 1rem/1.7 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(10,19,34,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:500 1.1rem var(--display);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(230,185,77,.2)}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,110px) 0 clamp(32px,5vw,56px);background:radial-gradient(900px 380px at 12% 0%,rgba(230,185,77,.13),transparent 70%)}
+.hero h1{font:500 clamp(2.3rem,6.6vw,4.6rem)/1.18 var(--display);max-width:15ch;letter-spacing:-.01em}
+.hero p{margin-top:20px;max-width:46ch;color:var(--muted);font-size:clamp(1rem,2vw,1.15rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero>.wrap>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero>.wrap>p{animation-delay:.1s}.hero>.wrap>.cta{animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:clamp(28px,5vw,56px) 0}
+.sec-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.sec-head h2{font:500 clamp(1.5rem,3.4vw,2.1rem)/1.3 var(--display)}
+.sec-head p{color:var(--muted);font-size:.95rem}
+
+/* featured rail (Facebook embeds) */
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;align-items:flex-start;scrollbar-color:var(--gold) var(--panel)}
+.rail>div{flex:none;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:200px}
+
+/* filter chips */
+
+/* job-ticket tiles */
+.grid{column-count:3;column-gap:22px}
+.tile{break-inside:avoid;margin-bottom:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px;display:block}
+.tile-media{display:block;width:100%;padding:0;border:0;background:var(--panel-2);cursor:zoom-in;border-radius:17px 17px 0 0;overflow:hidden}
+.tile-media img{display:block;width:100%;height:auto;transition:transform .5s}
+.tile-media:hover img{transform:scale(1.03)}
+.tile-body{padding:18px 20px 20px}
+.tile-text{white-space:pre-line;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;color:#d9dfec;font-size:.97rem}
+.tile-text.big{-webkit-line-clamp:9;font:500 1.12rem/1.7 var(--display)}
+.tile-stub{position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:2px dashed rgba(255,255,255,.16);font-size:.88rem;color:var(--muted)}
+.tile-stub::before,.tile-stub::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:1px solid var(--line)}
+.tile-stub::before{left:-9px;clip-path:inset(0 0 0 50%)}
+.tile-stub::after{right:-9px;clip-path:inset(0 50% 0 0)}
+.more{text-align:center;margin-top:12px}
+
+/* states */
+.note{padding:56px 24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:18px}
+.note strong{display:block;color:var(--text);font:500 1.25rem var(--display);margin-bottom:6px}
+.note .btn{margin-top:20px}
+
+
+/* ===== buttons ===== */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;border-radius:16px;font:600 1.02rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;color:#fff;box-shadow:0 12px 26px -12px var(--glow,rgba(0,0,0,.6)),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,border-color .25s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);transition:transform .75s}
+.btn:hover::before{transform:translateX(130%)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 18px 32px -12px var(--glow,rgba(0,0,0,.6)),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:active{transform:translateY(0) scale(.96)}
+.btn svg{width:20px;height:20px;flex:none;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover svg{transform:rotate(-14deg) scale(1.2)}
+.btn-line{--glow:rgba(6,199,85,.75);background:linear-gradient(135deg,#1be56e,#05b04a)}
+.btn-call{--glow:rgba(230,185,77,.75);background:linear-gradient(135deg,#f8de8b,#d9a22a);color:var(--gold-ink)}
+.btn-fb{--glow:rgba(40,120,255,.7);background:linear-gradient(135deg,#4a9bff,#1664d9)}
+.btn-ghost{--glow:rgba(230,185,77,.35);background:rgba(255,255,255,.05);border-color:rgba(230,185,77,.5);color:var(--text)}
+.btn-ghost:hover{background:rgba(230,185,77,.14);border-color:var(--gold)}
+.hero .btn-line,.dock .btn-line{animation:ring 2.6s ease-out infinite}
+@keyframes ring{
+  0%{box-shadow:0 12px 26px -12px rgba(6,199,85,.75),inset 0 1px 0 rgba(255,255,255,.3),0 0 0 0 rgba(6,199,85,.55)}
+  70%,100%{box-shadow:0 12px 26px -12px rgba(6,199,85,.75),inset 0 1px 0 rgba(255,255,255,.3),0 0 0 18px rgba(6,199,85,0)}
+}
+
+/* back pill */
+.top a.back{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:.95rem;color:var(--text);text-decoration:none;padding:9px 20px;border-radius:999px;border:1px solid rgba(230,185,77,.5);background:rgba(230,185,77,.08);transition:transform .25s,background .25s,color .25s,box-shadow .25s}
+.top a.back::before{content:"\2039";font-size:1.4em;line-height:.8;transition:transform .25s}
+.top a.back:hover{background:var(--gold);color:var(--gold-ink);transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(230,185,77,.9)}
+.top a.back:hover::before{transform:translateX(-4px)}
+
+/* chips */
+.chip{font:500 .95rem var(--body);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.5,.5,1),background .2s,color .2s,border-color .2s,box-shadow .2s}
+.chip:hover{color:var(--text);border-color:var(--gold);transform:translateY(-3px)}
+.chip:active{transform:scale(.94)}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#f8de8b,#d9a22a);border-color:transparent;color:var(--gold-ink);box-shadow:0 10px 22px -10px rgba(230,185,77,.9)}
+.chip small{margin-left:8px;padding:1px 9px;border-radius:999px;background:rgba(255,255,255,.1);font-size:.8em}
+.chip[aria-pressed=true] small{background:rgba(42,29,0,.16)}
+
+/* small action links and close */
+.tile-stub a{color:var(--gold);text-decoration:none;font-weight:500;padding:6px 14px;border:1px solid rgba(230,185,77,.45);border-radius:999px;transition:background .2s,color .2s,transform .2s}
+.tile-stub a:hover{background:var(--gold);color:var(--gold-ink);transform:translateY(-2px)}
+.lb-x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(230,185,77,.5);background:rgba(10,19,34,.85);color:var(--text);font-size:1.5rem;line-height:1;cursor:pointer;transition:transform .3s,background .2s,color .2s}
+.lb-x:hover{transform:rotate(90deg);background:var(--gold);color:var(--gold-ink)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(4,9,18,.88);display:grid;place-items:center;padding:20px;backdrop-filter:blur(6px)}
+.lb[hidden]{display:none}
+.lb-card{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);width:min(980px,100%);max-height:90vh;background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;animation:rise .3s both}
+.lb-card.noimg{grid-template-columns:1fr;width:min(560px,100%)}
+.lb-card img{width:100%;height:100%;max-height:90vh;object-fit:contain;background:#050a14}
+.lb-info{padding:28px 26px;overflow:auto}
+.lb-info time{color:var(--muted);font-size:.9rem}
+.lb-info p{margin:12px 0 22px;white-space:pre-line}
+
+footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+/* mobile action bar */
+.dock{display:none}
+@media (max-width:900px){.grid{column-count:2}}
+@media (max-width:700px){
+  .lb-card{grid-template-columns:1fr;overflow:auto}
+  .lb-card img{max-height:50vh}
+}
+@media (max-width:560px){
+  .grid{column-count:1}
+  body{padding-bottom:84px}
+  .hero .cta .btn{flex:1 1 100%;justify-content:center}
+  .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,19,34,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .dock .btn{flex:1;justify-content:center;padding:13px 10px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><i></i>โอเค โมบาย อู่ทอง</a>
+    <a class="back" href="index.html">กลับหน้าหลัก</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>งานซ่อมจริง จากหน้าร้านของเรา</h1>
+      <p>รวมโพสต์งานซ่อมล่าสุดจากเพจ ดูรูปและรายละเอียดได้เลย ก่อนตัดสินใจนำเครื่องมาให้เราดูแล</p>
+      <div class="cta">
+        <a class="btn btn-line js-line" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-7l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
+          ปรึกษาทาง LINE</a>
+        <a class="btn btn-call js-call" href="#" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg>
+          โทรสอบถาม</a>
+        <a class="btn btn-fb js-fb" href="#" target="_blank" rel="noopener">ดูเพจ Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="featured" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><h2>โพสต์เด่นจากเพจ</h2><p>ปัดไปทางขวาเพื่อดูโพสต์ถัดไป</p></div></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </section>
+
+  <section id="latest" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <div><h2>งานซ่อมล่าสุด</h2><p id="count"></p></div>
+        <div class="chips" id="chips" role="group" aria-label="กรองตามประเภทงานซ่อม"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="more"><button class="btn btn-call" id="moreBtn" hidden>ดูงานซ่อมเพิ่ม</button></div>
+    </div>
+  </section>
+
+  <section id="state">
+    <div class="wrap"><div class="note" id="stateBox"><strong>กำลังโหลดผลงาน</strong>รอสักครู่</div></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2023 โอเค โมบาย อู่ทอง ตลาดอู่ทอง จ.สุพรรณบุรี</span>
+    <span>ซ่อมมือถือ เปลี่ยนจอ เปลี่ยนแบตเตอรี่ แก้ปัญหาซอฟต์แวร์</span>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-line js-line" href="#" target="_blank" rel="noopener">ปรึกษาทาง LINE</a>
+  <a class="btn btn-call js-call" href="#" hidden>โทรสอบถาม</a>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="รายละเอียดงานซ่อม">
+  <div class="lb-card" id="lbCard">
+    <button class="lb-x" id="lbX" aria-label="ปิด">×</button>
+    <img id="lbImg" alt="">
+    <div class="lb-info">
+      <time id="lbDate"></time>
+      <p id="lbText"></p>
+      <a class="btn btn-fb" id="lbLink" href="#" target="_blank" rel="noopener">ดูโพสต์ต้นฉบับบน Facebook</a>
+    </div>
+  </div>
+</div>
+
+<div id="fb-root"></div>
+<script>
+/* ===== ตั้งค่า ===== */
+const CONFIG = {
+  LINE_URL: 'https://lin.ee/bQSzNzC',
+  PHONE: '',   // ใส่เบอร์โทรร้าน เช่น '0812345678' (เว้นว่าง = ซ่อนปุ่มโทร)
+  FB_PAGE_URL: 'https://www.facebook.com/profile.php?id=61566120762780'
+};
+/* ================== */
+
+const PER = 12;
+const CATS = [
+  ['จอ', /จอ|ทัช/], ['แบตเตอรี่', /แบต/], ['ชาร์จ', /ชาร์จ/],
+  ['เมนบอร์ด', /บอร์ด/], ['ซอฟต์แวร์', /โปรแกรม|ซอฟต์แวร์|รีเซ็ต|ปลดล็อก|ลืมรหัส/]
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = d => new Date(d).toLocaleDateString('th-TH', { year:'numeric', month:'long', day:'numeric' });
+
+let all = [], view = [], shown = 0, active = 'ทั้งหมด', lastFocus = null;
+
+/* ปุ่มติดต่อ */
+document.querySelectorAll('.js-line').forEach(a => a.href = CONFIG.LINE_URL);
+document.querySelectorAll('.js-fb').forEach(a => a.href = CONFIG.FB_PAGE_URL);
+if (CONFIG.PHONE) document.querySelectorAll('.js-call').forEach(a => { a.href = 'tel:' + CONFIG.PHONE.replace(/\D/g,''); a.hidden = false; });
+
+/* โพสต์เด่น (ฝังจาก review-links.txt) */
+function renderFeatured(urls) {
+  if (!urls.length) return false;
+  const w = Math.min(500, Math.max(350, window.innerWidth - 56));
+  $('rail').innerHTML = urls.map(u => '<div style="width:' + (w + 28) + 'px"><div class="fb-post" data-href="' + esc(u) + '" data-width="' + w + '" data-show-text="true"></div></div>').join('');
+  $('featured').hidden = false;
+  const s = document.createElement('script');
+  s.async = true; s.defer = true; s.crossOrigin = 'anonymous';
+  s.src = 'https://connect.facebook.net/th_TH/sdk.js#xfbml=1&version=v19.0';
+  document.body.appendChild(s);
+  return true;
+}
+
+/* ฟีดงานซ่อม */
+function tile(p, i) {
+  const el = document.createElement('article');
+  el.className = 'tile';
+  el.innerHTML =
+    (p.image ? '<button class="tile-media" data-i="' + i + '" aria-label="ดูรูปและรายละเอียด"><img loading="lazy" src="' + esc(p.image) + '" alt="รูปงานซ่อม"></button>' : '') +
+    '<div class="tile-body"><p class="tile-text' + (p.image ? '' : ' big') + '">' + esc(p.message) + '</p></div>' +
+    '<div class="tile-stub"><time datetime="' + esc(p.date) + '">' + fmt(p.date) + '</time><a href="' + esc(p.url) + '" target="_blank" rel="noopener">ดูโพสต์ต้นฉบับ</a></div>';
+  return el;
+}
+function draw(reset) {
+  if (reset) { $('grid').innerHTML = ''; shown = 0; }
+  view.slice(shown, shown + PER).forEach((p, k) => $('grid').appendChild(tile(p, shown + k)));
+  shown = Math.min(shown + PER, view.length);
+  $('moreBtn').hidden = shown >= view.length;
+  $('count').textContent = view.length + ' งานซ่อมที่ลงไว้' + (active !== 'ทั้งหมด' ? ' ในหมวด' + active : '');
+}
+function buildChips() {
+  const counts = CATS.map(([n, re]) => [n, all.filter(p => re.test(p.message)).length]).filter(c => c[1] > 0);
+  if (!counts.length) { $('chips').hidden = true; return; }
+  const list = [['ทั้งหมด', all.length], ...counts];
+  $('chips').innerHTML = list.map(([n, c]) => '<button class="chip" aria-pressed="' + (n === active) + '" data-c="' + esc(n) + '">' + esc(n) + '<small>' + c + '</small></button>').join('');
+}
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  active = b.dataset.c;
+  const cat = CATS.find(c => c[0] === active);
+  view = cat ? all.filter(p => cat[1].test(p.message)) : all;
+  buildChips(); draw(true);
+});
+$('moreBtn').addEventListener('click', () => draw(false));
+
+/* lightbox */
+function openLb(p) {
+  lastFocus = document.activeElement;
+  const card = $('lbCard'), img = $('lbImg');
+  card.classList.toggle('noimg', !p.image);
+  img.hidden = !p.image; if (p.image) img.src = p.image;
+  $('lbDate').textContent = fmt(p.date); $('lbText').textContent = p.message; $('lbLink').href = p.url;
+  $('lb').hidden = false; document.body.style.overflow = 'hidden'; $('lbX').focus();
+}
+function closeLb() { $('lb').hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+$('grid').addEventListener('click', e => { const b = e.target.closest('.tile-media'); if (b) openLb(view[+b.dataset.i]); });
+$('lbX').addEventListener('click', closeLb);
+$('lb').addEventListener('click', e => { if (e.target === $('lb')) closeLb(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('lb').hidden) closeLb(); });
+
+/* โหลดข้อมูล */
+Promise.all([
+  fetch('review-links.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
+  fetch('posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
+]).then(([txt, posts]) => {
+  const urls = txt.split(/\r?\n/).map(l => l.trim()).filter(l => /^https?:\/\//.test(l));
+  const hasFeatured = renderFeatured(urls);
+  all = (Array.isArray(posts) ? posts : []).filter(p => p && p.message).sort((a, b) => new Date(b.date) - new Date(a.date));
+  view = all;
+  if (all.length) { $('latest').hidden = false; buildChips(); draw(true); }
+  if (hasFeatured || all.length) { $('state').hidden = true; }
+  else {
+    $('stateBox').innerHTML = '<strong>ยังไม่มีผลงานให้แสดง</strong>ดูงานซ่อมทั้งหมดได้ที่เพจ Facebook ของร้าน<br><a class="btn btn-fb js-fb" href="' + esc(CONFIG.FB_PAGE_URL) + '" target="_blank" rel="noopener">ไปที่เพจ Facebook</a>';
+  }
+});
+</script>
+</body>
+</html>

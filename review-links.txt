@@ -1,0 +1,6 @@
+# วางลิงก์โพสต์ Facebook ที่ต้องการโชว์ บรรทัดละ 1 ลิงก์
+# บรรทัดที่ขึ้นต้นด้วย # คือหมายเหตุ ระบบจะข้ามให้
+# โพสต์ที่อยู่บนสุดจะแสดงก่อน
+https://www.facebook.com/share/p/1Ckz9taNPo/
+https://www.facebook.com/share/p/1Ed6n2wtAu/
+
