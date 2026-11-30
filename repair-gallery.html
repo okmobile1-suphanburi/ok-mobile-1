@@ -304,7 +304,11 @@ Promise.all([
   fetch('posts.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).catch(() => [])
 ]).then(([txt, posts]) => {
   const urls = txt.split(/\r?\n/).map(l => l.trim()).filter(l => /^https?:\/\//.test(l)).map(l => {
-    const [u, h] = l.split(/\s+\|\s*|\s+/);   // รูปแบบ: ลิงก์  หรือ  ลิงก์ | ความสูง
+    let [u, h] = l.split(/\s+\|\s*|\s+/);   // รูปแบบ: ลิงก์  หรือ  ลิงก์ | ความสูง
+    try {   // รองรับลิงก์แบบ facebook.com/plugins/post.php?href=... วางได้เลยไม่ต้องแปลง
+      const x = new URL(u);
+      if (x.pathname.includes('/plugins/post.php') && x.searchParams.get('href')) u = x.searchParams.get('href');
+    } catch (e) {}
     return { url: u, h: parseInt(h, 10) || 740 };
   });
   const hasFeatured = renderFeatured(urls);
