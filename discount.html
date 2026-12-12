@@ -17,6 +17,14 @@
 
   <div id="coupon-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-6xl w-full"></div>
 
+  <!-- ช่องตรวจโค้ด แสดงเฉพาะบัญชีพนักงาน -->
+  <div id="staffBox" class="hidden mt-6 bg-white shadow-2xl rounded-3xl p-6 w-full max-w-md text-center">
+    <h2 class="text-xl font-bold mb-3 text-purple-700">🔍 ใช้สิทธิ์คูปอง (พนักงาน)</h2>
+    <input id="staffCode" placeholder="กรอกโค้ดลูกค้า" class="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-center uppercase mb-3">
+    <button id="staffBtn" class="w-full bg-purple-600 text-white font-bold rounded-xl py-3 disabled:opacity-50">ใช้สิทธิ์</button>
+    <p id="staffResult" class="mt-3 font-bold"></p>
+  </div>
+
   <!-- ปุ่มกลับหน้าแรกใต้คูปอง -->
   <a href="index.html" id="backBtn"
      class="mt-8 bg-white shadow-lg text-purple-700 px-6 py-3 rounded-full font-bold hover:bg-purple-100 transition flex items-center space-x-2 transform">
@@ -121,6 +129,27 @@
         });
       });
     }
+
+    // ช่องพนักงาน
+    const callApi = async (payload) => (await fetch(SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify({ ...payload, token: sessionStorage.getItem("okm_token") })
+    })).json();
+
+    callApi({ action: "checkSession" })
+      .then((d) => { if (d.isStaff) document.getElementById("staffBox").classList.remove("hidden"); })
+      .catch(() => {});
+
+    document.getElementById("staffBtn").addEventListener("click", async (e) => {
+      const code = document.getElementById("staffCode").value.trim().toUpperCase();
+      const out = document.getElementById("staffResult");
+      if (!code || !confirm("ยืนยันใช้สิทธิ์โค้ด " + code + " ?")) return;
+      e.target.disabled = true;
+      out.textContent = "⏳ กำลังตรวจ...";
+      try { out.textContent = (await callApi({ action: "redeem", code })).message; }
+      catch (err) { out.textContent = "⚠️ เชื่อมต่อไม่ได้ ลองใหม่"; }
+      e.target.disabled = false;
+    });
 
     // แสดงคูปองครั้งแรก
     renderCoupons();
