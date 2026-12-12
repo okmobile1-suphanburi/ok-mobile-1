@@ -2,6 +2,10 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // ยังไม่ได้ล็อกอิน ให้กลับไปหน้าเข้าสู่ระบบ
+    if (sessionStorage.getItem("okm_token") === null) location.replace("login.html");
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รับคูปอง OK Mobile</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -35,21 +39,12 @@
       backBtn.classList.remove("scale-95", "bg-purple-200");
     });
 
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz88gEDr3AeoJmHDgcwjabwk08NL5Nx5x1E8n6Ia3DohIv7V3fXrj-tbIzoLa7bSqG4/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDTtJ0AGh7Ox276FrrUKHE_Gzbbe7WLqjkSyDy2HJcdjDQRvrR_FxQZK2xlM3WHnlT/exec";
 
     const coupons = [
       { title: "ส่วนลดมือถือมือ2", description: "ลดทันที 200 บาท", color: "#f43f5e", line_url: "https://lin.ee/B63EGhv" },
       { title: "ฟิล์มกันรอยฟรี", description: "แถมฟรีเมื่อซื้อมือถือ", color: "#3b82f6", line_url: "https://lin.ee/B63EGhv" },
     ];
-
-    function getDeviceId() {
-      let id = localStorage.getItem("device_id");
-      if (!id) {
-        id = "dev-" + Math.random().toString(36).substr(2, 9);
-        localStorage.setItem("device_id", id);
-      }
-      return id;
-    }
 
     const container = document.getElementById("coupon-container");
 
@@ -88,15 +83,25 @@
       document.querySelectorAll(".get-code-btn").forEach((btn, index) => {
         btn.addEventListener("click", async () => {
           const resultElem = btn.parentElement.querySelector(".result");
-          const deviceId = getDeviceId();
 
           btn.disabled = true;
           const originalText = btn.textContent;
           btn.textContent = "⏳ กำลังโหลด...";
 
           try {
-            const res = await fetch(`${SCRIPT_URL}?device_id=${deviceId}&coupon_id=${index}`);
+            const res = await fetch(SCRIPT_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "claimCoupon", token: sessionStorage.getItem("okm_token"), couponId: index })
+            });
             const data = await res.json();
+
+            // token หมดอายุ ให้ล็อกอินใหม่
+            if (data.message === "กรุณาเข้าสู่ระบบใหม่") {
+              sessionStorage.removeItem("okm_token");
+              alert(data.message);
+              location.replace("login.html");
+              return;
+            }
 
             if (data.status === "ok") {
               resultElem.textContent = "🎉 โค้ดของคุณ: " + data.code;
