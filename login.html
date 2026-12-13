@@ -237,10 +237,27 @@ $("p-register").addEventListener("submit",async e=>{
   busy(btn,false);
 });
 
-/* ---------- forgot: ขอ OTP ทาง LINE ---------- */
+/* ---------- forgot: เช็กเบอร์ แล้วขอ OTP ทาง LINE ---------- */
+let checked={phone:"",ok:true};
+async function checkPhone(){
+  const phone=$("f-phone").value.trim();
+  if(!isPhone(phone) || checked.phone===phone) return;
+  checked={phone,ok:null};
+  say("f-msg","⏳ กำลังตรวจสอบเบอร์...");
+  let d;
+  try{ d=await api({action:"requestReset",phone}); }
+  catch(err){ checked={phone:"",ok:true}; return say("f-msg",netErr(err)); }
+  if(checked.phone!==phone) return;
+  checked.ok=d.status==="success";
+  if(checked.ok){ const m=$("f-msg"); m.className="msg ok"; m.textContent=d.message; }
+  else say("f-msg",d.message);
+}
+$("f-phone").addEventListener("input",checkPhone);
 $("f-line").addEventListener("click",e=>{
   const phone=$("f-phone").value.trim();
   if(!isPhone(phone)){ e.preventDefault(); return say("f-msg","กรอกเบอร์โทร 10 หลักก่อน"); }
+  if(checked.phone!==phone){ e.preventDefault(); return checkPhone(); }
+  if(!checked.ok){ e.preventDefault(); return; }
   e.currentTarget.href="https://line.me/R/oaMessage/%40661qazoc/?"+encodeURIComponent("ขอ OTP เบอร์ "+phone);
 });
 
