@@ -140,7 +140,7 @@ h1{font:700 26px 'Bai Jamjuree',sans-serif;letter-spacing:.5px}
     <form class="panel" id="p-forgot" hidden novalidate>
       <div class="field"><input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder=" " autocomplete="tel"><label for="f-phone">เบอร์โทรที่สมัครไว้</label></div>
       <div class="msg" id="f-msg" role="status" aria-live="polite"></div>
-      <a class="btn ghost" id="f-line" href="https://lin.ee/B63EGhv" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">💬 กดขอ OTP ทาง LINE <span aria-hidden="true">👈</span></a>
+      <a class="btn ghost" id="f-line" href="https://lin.ee/B63EGhv" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none">💬 กดขอ OTP ทาง LINE <span aria-hidden="true">👈</span></a>
       <div class="step2">
         <div class="field"><input id="f-code" placeholder=" " autocomplete="one-time-code"><label for="f-code">รหัส OTP จากร้าน</label></div>
         <div class="field"><input id="f-new" type="password" placeholder=" " autocomplete="new-password"><label for="f-new">รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)</label>
@@ -240,8 +240,10 @@ $("p-register").addEventListener("submit",async e=>{
 /* ---------- forgot: เช็กเบอร์ แล้วขอ OTP ทาง LINE ---------- */
 let checked={phone:"",ok:true};
 async function checkPhone(){
-  const phone=$("f-phone").value.trim();
-  if(!isPhone(phone) || checked.phone===phone) return;
+  const phone=$("f-phone").value.trim(), btn=$("f-line");
+  if(checked.phone===phone && isPhone(phone)) return;
+  btn.style.display="none"; // ซ่อนปุ่มจนกว่าจะรู้ว่าเบอร์สมัครแล้ว
+  if(!isPhone(phone)){ checked={phone:"",ok:false}; $("f-msg").textContent=""; return; }
   checked={phone,ok:null};
   say("f-msg","⏳ กำลังตรวจสอบเบอร์...");
   let d;
@@ -249,7 +251,7 @@ async function checkPhone(){
   catch(err){ checked={phone:"",ok:true}; return say("f-msg",netErr(err)); }
   if(checked.phone!==phone) return;
   checked.ok=d.status==="success";
-  if(checked.ok){ const m=$("f-msg"); m.className="msg ok"; m.textContent=d.message; }
+  if(checked.ok){ btn.style.display="block"; const m=$("f-msg"); m.className="msg ok"; m.textContent=d.message; }
   else say("f-msg",d.message);
 }
 $("f-phone").addEventListener("input",checkPhone);
