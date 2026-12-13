@@ -86,6 +86,15 @@ h1{font:700 26px 'Bai Jamjuree',sans-serif;letter-spacing:.5px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 @media (max-width:420px){.stub,.body{padding-left:20px;padding-right:20px}.home{top:10px;left:10px}}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+#f-line{position:relative;overflow:hidden;background:#06c755;color:#fff;font-weight:700;font-size:20px;box-shadow:0 4px 0 #049a41;animation:linePulse 1.4s infinite}
+#f-line:hover{filter:brightness(1.08)}
+#f-line:active{transform:translateY(3px);box-shadow:0 1px 0 #049a41}
+#f-line::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:lineShine 2.2s infinite}
+#f-line span{display:inline-block;margin-left:6px;animation:linePoint .7s infinite alternate}
+@keyframes linePulse{0%,100%{scale:1}50%{scale:1.04}}
+@keyframes lineShine{60%,100%{left:130%}}
+@keyframes linePoint{to{transform:translateX(-6px)}}
+@media (prefers-reduced-motion:reduce){#f-line,#f-line::after,#f-line span{animation:none}}
 </style>
 </head>
 <body>
@@ -131,9 +140,9 @@ h1{font:700 26px 'Bai Jamjuree',sans-serif;letter-spacing:.5px}
     <form class="panel" id="p-forgot" hidden novalidate>
       <div class="field"><input id="f-phone" type="tel" inputmode="numeric" maxlength="10" placeholder=" " autocomplete="tel"><label for="f-phone">เบอร์โทรที่สมัครไว้</label></div>
       <div class="msg" id="f-msg" role="status" aria-live="polite"></div>
-      <button type="button" class="btn ghost" id="f-req">ขอรีเซ็ตรหัสผ่าน</button>
+      <a class="btn ghost" id="f-line" href="https://lin.ee/B63EGhv" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">💬 กดขอ OTP ทาง LINE <span aria-hidden="true">👈</span></a>
       <div class="step2">
-        <div class="field"><input id="f-code" placeholder=" " autocomplete="one-time-code"><label for="f-code">รหัสชั่วคราวจากร้าน</label></div>
+        <div class="field"><input id="f-code" placeholder=" " autocomplete="one-time-code"><label for="f-code">รหัส OTP จากร้าน</label></div>
         <div class="field"><input id="f-new" type="password" placeholder=" " autocomplete="new-password"><label for="f-new">รหัสผ่านใหม่ (อย่างน้อย 8 ตัว)</label>
           <button type="button" class="eye" aria-label="แสดงรหัสผ่าน" data-eye="f-new">👁</button></div>
         <button class="btn warn" id="f-btn">ตั้งรหัสผ่านใหม่</button>
@@ -228,22 +237,11 @@ $("p-register").addEventListener("submit",async e=>{
   busy(btn,false);
 });
 
-/* ---------- forgot: request code ---------- */
-$("f-req").addEventListener("click",async()=>{
+/* ---------- forgot: ขอ OTP ทาง LINE ---------- */
+$("f-line").addEventListener("click",e=>{
   const phone=$("f-phone").value.trim();
-  if(!isPhone(phone)) return say("f-msg","กรอกเบอร์โทร 10 หลัก");
-  const btn=$("f-req"); busy(btn,true); $("f-msg").textContent="";
-  try{
-    const d=await api({action:"requestReset",phone});
-    if(d.status==="success"){
-      const m=$("f-msg"); m.className="msg ok";
-      m.textContent=d.message||"ส่งรหัสชั่วคราวแล้ว";
-      // หมายเหตุ: ถ้าเซิร์ฟเวอร์ยังส่ง tempCode กลับมา จะแสดงให้เห็น (ควรเปลี่ยนเป็นส่ง SMS แล้วเลิกส่งกลับมา)
-      if(d.tempCode){ const c=document.createElement("span"); c.className="code"; c.textContent=d.tempCode; m.appendChild(c); }
-      $("f-code").focus();
-    } else say("f-msg",d.message||"ไม่พบเบอร์นี้ในระบบ");
-  }catch(err){ say("f-msg",netErr(err)); }
-  busy(btn,false);
+  if(!isPhone(phone)){ e.preventDefault(); return say("f-msg","กรอกเบอร์โทร 10 หลักก่อน"); }
+  e.currentTarget.href="https://line.me/R/oaMessage/%40661qazoc/?"+encodeURIComponent("ขอ OTP เบอร์ "+phone);
 });
 
 /* ---------- forgot: set new password ---------- */
