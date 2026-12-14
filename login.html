@@ -123,6 +123,7 @@ h1{font:700 26px 'Bai Jamjuree',sans-serif;letter-spacing:.5px}
         <button type="button" class="eye" aria-label="แสดงรหัสผ่าน" data-eye="l-pass">👁</button></div>
       <div class="msg" id="l-msg" role="status" aria-live="polite"></div>
       <button class="btn" id="l-btn">เข้าสู่ระบบ</button>
+      <button type="button" class="btn" id="line-login" style="background:#06c755;color:#fff;margin-top:12px">เข้าสู่ระบบด้วย LINE</button>
     </form>
 
     <!-- Register -->
@@ -280,6 +281,33 @@ $("p-forgot").addEventListener("submit",async e=>{
 });
 
 showTab("login");
+
+/* ---------- เข้าสู่ระบบด้วย LINE ---------- */
+const LINE_CHANNEL_ID="2013165328";
+const lineRedirect=location.origin+location.pathname;
+$("line-login").addEventListener("click",()=>{
+  const state=crypto.randomUUID();
+  localStorage.setItem("line_state",state);
+  location.href="https://access.line.me/oauth2/v2.1/authorize?"+new URLSearchParams({
+    response_type:"code", client_id:LINE_CHANNEL_ID, redirect_uri:lineRedirect, state, scope:"profile openid"
+  });
+});
+(async()=>{
+  const q=new URLSearchParams(location.search), code=q.get("code");
+  if(!code && !q.get("error")) return;
+  const saved=localStorage.getItem("line_state");
+  localStorage.removeItem("line_state");
+  history.replaceState(null,"",lineRedirect);
+  if(!code) return say("l-msg","ยกเลิกการเข้าสู่ระบบด้วย LINE");
+  if(!saved || q.get("state")!==saved) return say("l-msg","กรุณากดเข้าสู่ระบบด้วย LINE อีกครั้ง");
+  say("l-msg","⏳ กำลังเข้าสู่ระบบ...",true);
+  try{
+    const d=await api({action:"lineLogin",code,redirectUri:lineRedirect});
+    if(d.status!=="success") return say("l-msg",d.message||"เข้าสู่ระบบไม่สำเร็จ");
+    sessionStorage.setItem("okm_token",d.token);
+    location.href="discount.html";
+  }catch(err){ say("l-msg",netErr(err)); }
+})();
 </script>
 </body>
 </html>
