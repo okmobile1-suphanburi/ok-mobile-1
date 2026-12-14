@@ -1,239 +1,157 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <script>
-    // ยังไม่ได้ล็อกอิน ให้กลับไปหน้าเข้าสู่ระบบ
-    if (sessionStorage.getItem("okm_token") === null) location.replace("login.html");
-  </script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>รับคูปอง OK Mobile</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<meta charset="UTF-8">
+<script>if (sessionStorage.getItem("okm_token") === null) location.replace("login.html");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วงล้อลุ้นรางวัล OK Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 14px;display:flex;flex-direction:column;align-items:center;gap:16px;font-family:'Prompt',sans-serif;text-align:center;color:#fff;background:radial-gradient(circle at 50% 30%,#6d28d9,#1e0b46 70%)}
+h1{margin:0;font-size:28px;color:#fde047;text-shadow:0 3px 0 #92400e}
+.stage{position:relative;width:min(88vw,380px);aspect-ratio:1;padding:16px;border-radius:50%;background:linear-gradient(145deg,#fef08a,#d97706 55%,#fde047);box-shadow:0 0 45px #facc1588,0 14px 30px #0008}
+.bulb{position:absolute;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #fff;animation:blink 1s infinite alternate}
+.bulb:nth-child(even){animation-delay:.5s}
+@keyframes blink{to{opacity:.25}}
+#wheel{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;transition:transform 4.5s cubic-bezier(.15,.8,.15,1)}
+.label{position:absolute;inset:0;display:flex;justify-content:center;padding-top:9%;font-weight:700;font-size:14px;text-shadow:0 2px 3px #0009}
+.label span{width:30%;line-height:1.25}
+.pointer{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:2;border:18px solid transparent;border-top:38px solid #ef4444;filter:drop-shadow(0 3px 2px #0008)}
+.hub{position:absolute;top:50%;left:50%;translate:-50% -50%;width:80px;height:80px;border-radius:50%;border:5px solid #fde047;background:#be123c;color:#fff;font:700 18px 'Prompt',sans-serif;cursor:pointer;box-shadow:0 4px 12px #0009}
+.box{width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px}
+button.wide,input{width:100%;padding:13px;border-radius:14px;border:0;font:700 17px 'Prompt',sans-serif;text-align:center}
+input{text-transform:uppercase;color:#1e0b46}
+button.wide{cursor:pointer;background:linear-gradient(#fde047,#f59e0b);color:#451a03;box-shadow:0 4px 0 #92400e}
+button:disabled{cursor:default;filter:grayscale(1);opacity:.6}
+.result{min-height:28px;margin:0;font-size:18px;font-weight:700;color:#fde047}
+.staff{padding:16px;border-radius:18px;background:#ffffff1a}
+[hidden]{display:none}
+a{color:#e9d5ff}
+.hint{font-size:20px;font-weight:700;color:#fde047;animation:hop .6s infinite alternate}
+#ticket{padding:17px;font-size:21px;border:4px solid #fde047;animation:glow 1.2s infinite}
+#ticket:not(:placeholder-shown),#ticket:focus{animation:none}
+@keyframes hop{to{transform:translateY(6px)}}
+@keyframes glow{0%{box-shadow:0 0 0 0 #fde047cc}70%,100%{box-shadow:0 0 0 14px #fde04700}}
+@media (prefers-reduced-motion:reduce){.hint,#ticket{animation:none}}
+</style>
 </head>
-<body class="bg-gradient-to-br from-purple-200 via-pink-200 to-yellow-200 min-h-screen flex flex-col items-center p-4">
-
-  <h1 class="text-4xl font-extrabold text-purple-700 my-6 text-center">🎁 คูปองโปรโมชั่น OK Mobile</h1>
-
-  <div id="coupon-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-6xl w-full"></div>
-
-  <!-- วงล้อลุ้นรางวัล -->
-  <div id="wheelBox" class="hidden mt-6 bg-white shadow-2xl rounded-3xl p-6 w-full max-w-md text-center">
-    <h2 class="text-2xl font-bold mb-4 text-purple-700">🎡 วงล้อลุ้นรางวัลประจำเดือน</h2>
-    <div class="relative mx-auto w-72 h-72">
-      <div class="absolute left-1/2 -translate-x-1/2 -top-3 z-10 text-3xl text-red-600">▼</div>
-      <div id="wheel" class="relative w-full h-full rounded-full border-8 border-purple-600 overflow-hidden" style="transition:transform 4s cubic-bezier(.15,.8,.2,1)"></div>
-    </div>
-    <button id="freeBtn" class="mt-4 w-full bg-purple-600 text-white font-bold rounded-xl py-3 disabled:opacity-50">🎟️ รับโค้ดหมุนฟรี (เดือนละครั้ง)</button>
-    <input id="ticket" placeholder="โค้ดหมุน" class="mt-4 w-full border-2 border-pink-200 rounded-xl px-4 py-3 text-center uppercase">
-    <button id="spinBtn" class="mt-3 w-full bg-pink-500 text-white text-xl font-bold rounded-xl py-3 disabled:opacity-50">หมุนเลย!</button>
-    <p id="spinResult" class="mt-3 font-bold text-purple-700"></p>
+<body>
+<h1>วงล้อลุ้นรางวัล<br>OK Mobile</h1>
+<div class="stage" id="stage">
+  <div class="pointer"></div>
+  <div id="wheel"></div>
+  <button class="hub" id="spinBtn">หมุน</button>
+</div>
+<div class="box">
+  <p class="result" id="spinResult"></p>
+  <button class="wide" id="freeBtn">กดหมุนฟรี (เดือนละครั้ง)</button>
+  <label class="hint" for="ticket">👇 กรอกโค้ดหมุนตรงนี้ 👇</label>
+  <input id="ticket" placeholder="TK-XXXXXX">
+  <div class="staff">
+    <b>🎁 อยากหมุนอีก?</b>
+    <p style="margin:6px 0">ซื้อหรือซ่อมที่ร้าน OK Mobile แล้วขอ<b>โค้ดหมุน</b>จากพนักงาน นำมากรอกในช่องด้านบน</p>
+    <p style="margin:6px 0" id="nextFree"></p>
+    <a href="https://line.me/R/oaMessage/%40661qazoc/?%E0%B8%82%E0%B8%AD%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94%E0%B8%AB%E0%B8%A1%E0%B8%B8%E0%B8%99%E0%B8%A7%E0%B8%87%E0%B8%A5%E0%B9%89%E0%B8%AD" target="_blank" rel="noopener" style="display:block;margin-top:10px;padding:14px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 4px 0 #049a41">ขอโค้ดหมุนทาง LINE</a>
   </div>
+</div>
+<div class="box staff" id="staffBox" hidden>
+  <b>สำหรับพนักงาน</b>
+  <input id="staffCode" placeholder="กรอกโค้ดลูกค้า">
+  <button class="wide" id="staffBtn">ใช้สิทธิ์</button>
+  <button class="wide" id="ticketBtn">สร้างโค้ดหมุนเพิ่ม</button>
+  <p class="result" id="staffResult"></p>
+</div>
+<a href="index.html">‹ หน้าแรก</a>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDTtJ0AGh7Ox276FrrUKHE_Gzbbe7WLqjkSyDy2HJcdjDQRvrR_FxQZK2xlM3WHnlT/exec";
+const $ = (id) => document.getElementById(id);
+const say = (id, text) => { $(id).textContent = text; };
+async function api(payload) {
+  const d = await (await fetch(SCRIPT_URL, { method: "POST", body: JSON.stringify({ ...payload, token: sessionStorage.getItem("okm_token") }) })).json();
+  if (d.message === "กรุณาเข้าสู่ระบบใหม่") { sessionStorage.removeItem("okm_token"); location.replace("login.html"); }
+  return d;
+}
+const resultText = (r) => r.win ? `🎉 ได้ ${r.name}\nโค้ด: ${r.code}` : `😅 ${r.name}`;
+$("spinResult").style.whiteSpace = "pre-line";
+function usedFree() { $("freeBtn").disabled = true; say("freeBtn", "เดือนนี้หมุนฟรีแล้ว"); }
 
-  <!-- ช่องตรวจโค้ด แสดงเฉพาะบัญชีพนักงาน -->
-  <div id="staffBox" class="hidden mt-6 bg-white shadow-2xl rounded-3xl p-6 w-full max-w-md text-center">
-    <h2 class="text-xl font-bold mb-3 text-purple-700">🔍 ใช้สิทธิ์คูปอง (พนักงาน)</h2>
-    <input id="staffCode" placeholder="กรอกโค้ดลูกค้า" class="w-full border-2 border-purple-200 rounded-xl px-4 py-3 text-center uppercase mb-3">
-    <button id="staffBtn" class="w-full bg-purple-600 text-white font-bold rounded-xl py-3 disabled:opacity-50">ใช้สิทธิ์</button>
-    <p id="staffResult" class="mt-3 font-bold"></p>
-    <button id="ticketBtn" class="mt-3 w-full bg-pink-500 text-white font-bold rounded-xl py-3 disabled:opacity-50">➕ สร้างโค้ดหมุนวงล้อ</button>
-    <p id="ticketResult" class="mt-3 text-2xl font-bold text-pink-600 select-all"></p>
-  </div>
+for (let i = 0; i < 16; i++) {
+  const b = document.createElement("i"), a = (i / 16) * 2 * Math.PI;
+  b.className = "bulb";
+  b.style.left = 50 + 48 * Math.sin(a) + "%";
+  b.style.top = 50 - 48 * Math.cos(a) + "%";
+  $("stage").appendChild(b);
+}
 
-  <!-- ปุ่มกลับหน้าแรกใต้คูปอง -->
-  <a href="index.html" id="backBtn"
-     class="mt-8 bg-white shadow-lg text-purple-700 px-6 py-3 rounded-full font-bold hover:bg-purple-100 transition flex items-center space-x-2 transform">
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-    </svg>
-    <span>หน้าแรก</span>
-  </a>
+const now = new Date();
+say("nextFree", "รับโค้ดฟรีรอบใหม่ได้ตั้งแต่ " + new Date(now.getFullYear(), now.getMonth() + 1, 1).toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" }));
 
-  <script>
-    // แอนิเมชันปุ่มกลับหน้าแรก
-    const backBtn = document.getElementById("backBtn");
-    backBtn.addEventListener("mousedown", () => {
-      backBtn.classList.add("scale-95", "bg-purple-200");
+let step = 60, turns = 0;
+$("spinBtn").disabled = true;
+say("spinResult", "⏳ กำลังโหลดวงล้อ...");
+(async () => {
+  try {
+    const info = await api({ action: "spinInfo" });
+    step = 360 / info.prizes.length;
+    const colors = ["#e11d48", "#7c3aed", "#ea580c", "#059669", "#2563eb", "#db2777"];
+    $("wheel").style.background = "conic-gradient(" + info.prizes.map((p, i) => `${colors[i % 6]} ${i * step}deg ${(i + 1) * step - 1}deg,#fde047 0 ${(i + 1) * step}deg`).join(",") + ")";
+    info.prizes.forEach((p, i) => {
+      const d = document.createElement("div"), s = document.createElement("span");
+      d.className = "label";
+      d.style.transform = `rotate(${(i + 0.5) * step}deg)`;
+      s.textContent = p.name;
+      d.appendChild(s);
+      $("wheel").appendChild(d);
     });
-    backBtn.addEventListener("mouseup", () => {
-      backBtn.classList.remove("scale-95", "bg-purple-200");
-    });
-    backBtn.addEventListener("mouseleave", () => {
-      backBtn.classList.remove("scale-95", "bg-purple-200");
-    });
+    say("spinResult", "");
+    $("spinBtn").disabled = false;
+    const st = await api({ action: "myStatus" });
+    if (st.used) { usedFree(); say("spinResult", "รางวัลเดือนนี้: " + resultText(st)); }
+    const me = await api({ action: "checkSession" });
+    $("staffBox").hidden = !me.isStaff;
+  } catch (e) { say("spinResult", "⚠️ เชื่อมต่อไม่ได้ กรุณารีเฟรชหน้า"); }
+})();
 
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwDTtJ0AGh7Ox276FrrUKHE_Gzbbe7WLqjkSyDy2HJcdjDQRvrR_FxQZK2xlM3WHnlT/exec";
-
-    const coupons = [
-      { title: "ส่วนลดมือถือมือ2", description: "ลดทันที 200 บาท", color: "#f43f5e", line_url: "https://lin.ee/B63EGhv" },
-      { title: "ฟิล์มกันรอยฟรี", description: "แถมฟรีเมื่อซื้อมือถือ", color: "#3b82f6", line_url: "https://lin.ee/B63EGhv" },
-      { title: "รับสายชาร์จฟรี", description: "ฟรี", color: "#10b981", line_url: "https://lin.ee/B63EGhv" },
-    ];
-
-    const container = document.getElementById("coupon-container");
-
-    function renderCoupons() {
-      container.innerHTML = "";
-      coupons.forEach((c, index) => {
-        const div = document.createElement("div");
-        div.className = "bg-white shadow-2xl rounded-3xl p-6 text-center relative overflow-hidden";
-        div.innerHTML = `
-          <h2 class="text-2xl font-bold mb-4" style="color:${c.color}">${c.title}</h2>
-          <p class="mb-6 text-gray-700">${c.description}</p>
-          <a href="#"
-             onclick="window.open('${c.line_url}','_blank'); return false;"
-             class="block bg-green-500 text-white px-5 py-3 rounded-xl font-bold text-lg hover:bg-green-600 transition mb-3 add-line-btn">
-             ➕ เพิ่มเพื่อน LINE
-          </a>
-          <button style="background-color:${c.color};"
-                  class="text-white px-5 py-3 rounded-xl font-bold text-lg hover:opacity-90 transition get-code-btn disabled:opacity-50 w-full"
-                  disabled>🎟️ รับคูปอง</button>
-          <p class="mt-4 font-bold result" style="color:${c.color}"></p>
-        `;
-        container.appendChild(div);
-      });
-
-      // ตั้ง event listener หลัง render
-      document.querySelectorAll(".add-line-btn").forEach((btn) => {
-        const getCodeBtn = btn.nextElementSibling;
-        btn.addEventListener("click", () => {
-          setTimeout(() => {
-            getCodeBtn.disabled = false;
-            alert("✅ คุณได้เพิ่มเพื่อน LINE แล้ว กดรับคูปองได้เลย!");
-          }, 500);
-        });
-      });
-
-      document.querySelectorAll(".get-code-btn").forEach((btn, index) => {
-        btn.addEventListener("click", async () => {
-          const resultElem = btn.parentElement.querySelector(".result");
-
-          btn.disabled = true;
-          const originalText = btn.textContent;
-          btn.textContent = "⏳ กำลังโหลด...";
-
-          try {
-            const res = await fetch(SCRIPT_URL, {
-              method: "POST",
-              body: JSON.stringify({ action: "claimCoupon", token: sessionStorage.getItem("okm_token"), couponId: index })
-            });
-            const data = await res.json();
-
-            // token หมดอายุ ให้ล็อกอินใหม่
-            if (data.message === "กรุณาเข้าสู่ระบบใหม่") {
-              sessionStorage.removeItem("okm_token");
-              alert(data.message);
-              location.replace("login.html");
-              return;
-            }
-
-            if (data.status === "ok") {
-              resultElem.textContent = "🎉 โค้ดของคุณ: " + data.code;
-              confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 }, colors: [btn.style.backgroundColor, "#fff", "#ffd700"] });
-              btn.textContent = "✅ รับแล้ว";
-            } else {
-              resultElem.textContent = "⚠️ " + data.message;
-              btn.disabled = false;
-              btn.textContent = originalText;
-            }
-          } catch (err) {
-            resultElem.textContent = "⚠️ เกิดข้อผิดพลาด โปรดลองใหม่";
-            btn.disabled = false;
-            btn.textContent = originalText;
-          }
-        });
-      });
-    }
-
-    // ช่องพนักงาน
-    const callApi = async (payload) => (await fetch(SCRIPT_URL, {
-      method: "POST",
-      body: JSON.stringify({ ...payload, token: sessionStorage.getItem("okm_token") })
-    })).json();
-
-    callApi({ action: "checkSession" })
-      .then((d) => { if (d.isStaff) document.getElementById("staffBox").classList.remove("hidden"); })
-      .catch(() => {});
-
-    document.getElementById("staffBtn").addEventListener("click", async (e) => {
-      const code = document.getElementById("staffCode").value.trim().toUpperCase();
-      const out = document.getElementById("staffResult");
-      if (!code || !confirm("ยืนยันใช้สิทธิ์โค้ด " + code + " ?")) return;
-      e.target.disabled = true;
-      out.textContent = "⏳ กำลังตรวจ...";
-      try { out.textContent = (await callApi({ action: "redeem", code })).message; }
-      catch (err) { out.textContent = "⚠️ เชื่อมต่อไม่ได้ ลองใหม่"; }
-      e.target.disabled = false;
-    });
-
-    // วงล้อ
-    const wheel = document.getElementById("wheel"), spinBtn = document.getElementById("spinBtn"), spinOut = document.getElementById("spinResult");
-    callApi({ action: "spinInfo" }).then((d) => {
-      if (!d.prizes) return;
-      const step = 360 / d.prizes.length, colors = ["#fbcfe8", "#ddd6fe", "#fde68a", "#bbf7d0", "#bfdbfe", "#fecaca"];
-      wheel.style.background = "conic-gradient(" + d.prizes.map((p, i) => `${colors[i % 6]} ${i * step}deg ${(i + 1) * step}deg`).join(",") + ")";
-      d.prizes.forEach((p, i) => {
-        const t = document.createElement("div");
-        t.className = "absolute inset-0 flex justify-center pt-5 text-xs font-bold text-gray-800";
-        t.style.transform = `rotate(${(i + 0.5) * step}deg)`;
-        const label = document.createElement("span");
-        label.className = "w-20 leading-tight";
-        label.textContent = p.name;
-        t.appendChild(label);
-        wheel.appendChild(t);
-      });
-      document.getElementById("wheelBox").classList.remove("hidden");
-
-      let turns = 0;
-      spinBtn.addEventListener("click", async () => {
-        const ticket = document.getElementById("ticket").value.trim().toUpperCase();
-        if (!ticket) { spinOut.textContent = "⚠️ กดรับโค้ดหมุนก่อน"; return; }
-        spinBtn.disabled = true;
-        spinOut.textContent = "⏳ กำลังหมุน...";
-        try {
-          const r = await callApi({ action: "spin", code: ticket });
-          if (r.status !== "ok") { spinOut.textContent = "⚠️ " + r.message; spinBtn.disabled = false; return; }
-          turns += 1800;
-          wheel.style.transform = `rotate(${turns + 360 - (r.index + 0.5) * step}deg)`;
-          setTimeout(() => {
-            const text = r.win ? `🎉 ได้ ${r.name} โค้ด: ${r.code}` : `😅 ${r.name}`;
-            spinOut.textContent = (r.again ? "โค้ดนี้หมุนแล้ว: " : "") + text;
-            if (r.win) confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-            spinBtn.disabled = false;
-          }, 4100);
-        } catch (err) {
-          spinOut.textContent = "⚠️ เชื่อมต่อไม่ได้ ลองใหม่";
-          spinBtn.disabled = false;
-        }
-      });
-    }).catch(() => {});
-
-    document.getElementById("ticketBtn").addEventListener("click", async (e) => {
-      const out = document.getElementById("ticketResult");
-      e.target.disabled = true;
-      out.textContent = "⏳";
-      try { out.textContent = (await callApi({ action: "newTicket" })).message; }
-      catch (err) { out.textContent = "⚠️ เชื่อมต่อไม่ได้"; }
-      e.target.disabled = false;
-    });
-
-    document.getElementById("freeBtn").addEventListener("click", async (e) => {
-      const out = document.getElementById("spinResult");
-      e.target.disabled = true;
-      out.textContent = "⏳ กำลังรับโค้ด...";
-      try {
-        const d = await callApi({ action: "myTicket" });
-        if (d.status === "success") {
-          document.getElementById("ticket").value = d.message;
-          out.textContent = "ได้โค้ดแล้ว กดหมุนเลย!";
-        } else out.textContent = "⚠️ " + d.message;
-      } catch (err) { out.textContent = "⚠️ เชื่อมต่อไม่ได้ ลองใหม่"; }
-      e.target.disabled = false;
-    });
-
-    // แสดงคูปองครั้งแรก
-    renderCoupons();
-  </script>
-
+// ปุ่มที่เรียกเซิร์ฟเวอร์: กันกดซ้ำและแจ้งเมื่อเชื่อมต่อไม่ได้
+function onClick(id, out, fn) {
+  $(id).addEventListener("click", async () => {
+    $(id).disabled = true;
+    try { await fn(); }
+    catch (e) { say(out, "⚠️ เชื่อมต่อไม่ได้ ลองใหม่"); $(id).disabled = false; }
+  });
+}
+onClick("freeBtn", "spinResult", async () => {
+  const d = await api({ action: "myTicket" });
+  if (d.status === "success") { $("ticket").value = d.message; say("spinResult", "ได้โค้ดแล้ว กดปุ่ม “หมุน” กลางวงล้อ"); }
+  else say("spinResult", "⚠️ " + d.message);
+  $("freeBtn").disabled = false;
+});
+onClick("spinBtn", "spinResult", async () => {
+  const code = $("ticket").value.trim().toUpperCase();
+  const r = code ? await api({ action: "spin", code }) : { message: "กดรับโค้ดหมุนก่อน" };
+  if (r.status !== "ok") { say("spinResult", "⚠️ " + r.message); $("spinBtn").disabled = false; return; }
+  say("spinResult", "ลุ้นๆ...");
+  turns += 2160;
+  $("wheel").style.transform = `rotate(${turns + 360 - (r.index + 0.5) * step}deg)`;
+  setTimeout(() => {
+    say("spinResult", resultText(r));
+    if (r.win) confetti({ particleCount: 180, spread: 100, origin: { y: 0.6 } });
+    if (!code.startsWith("TK-")) usedFree();
+    $("ticket").value = "";
+    $("spinBtn").disabled = false;
+  }, 4600);
+});
+onClick("staffBtn", "staffResult", async () => {
+  const code = $("staffCode").value.trim().toUpperCase();
+  if (code && confirm("ยืนยันใช้สิทธิ์โค้ด " + code + " ?")) say("staffResult", (await api({ action: "redeem", code })).message);
+  $("staffBtn").disabled = false;
+});
+onClick("ticketBtn", "staffResult", async () => {
+  say("staffResult", (await api({ action: "newTicket" })).message);
+  $("ticketBtn").disabled = false;
+});
+</script>
 </body>
 </html>
