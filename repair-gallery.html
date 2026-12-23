@@ -286,7 +286,7 @@ function renderFeatured(items) {
   if (!items.length) return false;
   const rail = $('rail'), DELAY = 3000;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let auto = !still && items.length > 1, visible = false, hover = false, timer;
+  let auto = items.length > 1, hover = false, timer, tx = 0, ty = 0;
   $('featured').hidden = false;
   $('ctrl').hidden = items.length < 2;
   rail.innerHTML = items.map(() => '<div class="slide"><div class="frame"><iframe loading="lazy" title="โพสต์จากเพจ Facebook" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></div>').join('');
@@ -314,22 +314,22 @@ function renderFeatured(items) {
   const label = () => $('pos').textContent = (index() + 1) + ' / ' + items.length;
   function schedule() {
     clearInterval(timer);
-    if (auto) timer = setInterval(() => { if (visible && !hover && !document.hidden && $('lb').hidden) go(index() + 1); }, DELAY);
+    if (auto) timer = setInterval(() => { if (!hover && !document.hidden && $('lb').hidden) go(index() + 1); }, DELAY);
     $('play').textContent = auto ? 'หยุดเลื่อน' : 'เลื่อนอัตโนมัติ';
   }
   const stop = () => { if (auto) { auto = false; schedule(); } };
   $('prev').onclick = () => { stop(); go(index() - 1); };
   $('next').onclick = () => { stop(); go(index() + 1); };
   $('play').onclick = () => { auto = !auto; schedule(); };
-  rail.addEventListener('pointerdown', stop);
-  rail.addEventListener('touchstart', stop, { passive: true });
-  rail.addEventListener('mouseenter', () => hover = true);
-  rail.addEventListener('mouseleave', () => hover = false);
+  // หยุดเฉพาะตอนปัดซ้ายขวา การเลื่อนหน้าขึ้นลงไม่ทำให้หยุด
+  rail.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  rail.addEventListener('touchmove', e => { const dx = Math.abs(e.touches[0].clientX - tx); if (dx > 12 && dx > Math.abs(e.touches[0].clientY - ty)) stop(); }, { passive: true });
+  rail.addEventListener('pointerenter', e => hover = e.pointerType === 'mouse');
+  rail.addEventListener('pointerleave', () => hover = false);
   // ลูกค้าแตะในโพสต์ (เช่น กดดูวิดีโอ) ให้หยุดเลื่อน
   addEventListener('blur', () => setTimeout(() => { if (rail.contains(document.activeElement)) stop(); }));
   rail.addEventListener('scroll', label, { passive: true });
   addEventListener('resize', () => { fit(); label(); });
-  new IntersectionObserver(e => visible = e[0].isIntersecting, { threshold: .4 }).observe(rail);
   fit(); label(); schedule();
   return true;
 }
