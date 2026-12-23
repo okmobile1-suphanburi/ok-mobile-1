@@ -284,7 +284,7 @@ if (CONFIG.PHONE) document.querySelectorAll('.js-call').forEach(a => { a.href = 
 /* โพสต์เด่น (ฝังจาก review-links.txt) ใช้ iframe ของ Facebook โดยตรง */
 function renderFeatured(items) {
   if (!items.length) return false;
-  const rail = $('rail'), DELAY = 6000;
+  const rail = $('rail'), DELAY = 3000;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let auto = !still && items.length > 1, visible = false, hover = false, timer;
   $('featured').hidden = false;
