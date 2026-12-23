@@ -135,21 +135,45 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   .lb-card img{max-height:50vh}
 }
 @media (max-width:560px){
-  .grid{column-count:1}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .wrap{width:calc(100% - 28px)}
   .hero{padding:28px 0 16px}
   .hero h1{font-size:1.7rem}
   .hero p{margin-top:10px;font-size:.95rem}
   .hero .cta{margin-top:18px}
   .hero .cta .js-line,.hero .cta .js-call{display:none}
-  .tile{margin-bottom:16px}
-  .tile-media img{height:220px;object-fit:cover}
+  .tile{margin:0;display:flex;flex-direction:column;border-radius:14px}
+  .tile-media{border-radius:13px 13px 0 0}
+  .tile-media img{height:auto;aspect-ratio:1;object-fit:cover}
+  .tile-body{padding:10px;flex:1}
+  .tile-text,.tile-text.big{-webkit-line-clamp:3;font:400 .84rem/1.6 var(--body)}
+  .tile-text.big{-webkit-line-clamp:9}
+  .tile-stub{flex-direction:column;gap:6px;padding:10px;font-size:.76rem}
+  .tile-stub::before,.tile-stub::after{display:none}
+  .tile-stub a{align-self:stretch;text-align:center;padding:5px}
   body{padding-bottom:84px}
   .hero .cta .btn{flex:1 1 100%;justify-content:center}
   .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,19,34,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
   .dock .btn{flex:1;justify-content:center;padding:13px 10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== ปรับหน้าตาการ์ด ===== */
+body{background:radial-gradient(120% 600px at 100% 0,#1d3566,transparent),radial-gradient(90% 700px at 0 45%,#2a2150,transparent),var(--ink)}
+.tile{position:relative;overflow:hidden;border:0;border-radius:22px;box-shadow:0 16px 30px -18px #000}
+.tile:has(img) .tile-media{border-radius:0}
+.tile:has(img) .tile-media img{height:auto;aspect-ratio:4/5;object-fit:cover}
+.tile:has(img) .tile-body{position:absolute;inset:auto 0 0;padding:48px 14px 14px;background:linear-gradient(transparent,rgba(5,10,22,.93) 75%);pointer-events:none}
+.tile:has(img) .tile-text{-webkit-line-clamp:2;color:#fff;font:500 .9rem/1.55 var(--display)}
+.tile:has(img) .tile-stub{display:none}
+.tile:not(:has(img)){background:linear-gradient(150deg,#f8de8b,#d9a22a);color:var(--gold-ink)}
+.tile:not(:has(img)) .tile-text{color:var(--gold-ink)}
+.tile:not(:has(img)) .tile-stub{color:var(--gold-ink);border:0}
+.tile:not(:has(img)) .tile-stub::before,.tile:not(:has(img)) .tile-stub::after{display:none}
+.tile:not(:has(img)) .tile-stub a{color:var(--gold-ink);border-color:var(--gold-ink)}
+.frame{border-radius:20px;box-shadow:0 20px 40px -20px #000,0 0 0 4px rgba(230,185,77,.55)}
+.slide{padding:6px 0}
+.sec-head h2::after{content:"";display:block;width:44px;height:5px;border-radius:9px;margin-top:6px;background:linear-gradient(90deg,var(--gold),var(--line-green))}
 </style>
 </head>
 <body>
