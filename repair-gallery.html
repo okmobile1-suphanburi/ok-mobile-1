@@ -44,9 +44,14 @@ section{padding:clamp(28px,5vw,56px) 0}
 .sec-head p{color:var(--muted);font-size:.95rem}
 
 /* featured rail (Facebook embeds) */
-.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;align-items:flex-start;scrollbar-color:var(--gold) var(--panel)}
-.rail>div{flex:none;scroll-snap-align:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:200px}
-
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:flex-start;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;display:flex;justify-content:center;scroll-snap-align:start;scroll-snap-stop:always}
+.frame{overflow:hidden;border-radius:12px;background:#fff}
+.frame iframe{display:block;border:0;transform-origin:0 0}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px}
+.ctrl button{min-width:48px;height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(230,185,77,.5);background:var(--panel);color:var(--text);font:500 1rem var(--body);cursor:pointer}
+#pos{min-width:4.5ch;text-align:center;color:var(--muted)}
 /* filter chips */
 
 /* job-ticket tiles */
@@ -131,6 +136,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 }
 @media (max-width:560px){
   .grid{column-count:1}
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:28px 0 16px}
+  .hero h1{font-size:1.7rem}
+  .hero p{margin-top:10px;font-size:.95rem}
+  .hero .cta{margin-top:18px}
+  .hero .cta .js-line,.hero .cta .js-call{display:none}
+  .tile{margin-bottom:16px}
+  .tile-media img{height:220px;object-fit:cover}
   body{padding-bottom:84px}
   .hero .cta .btn{flex:1 1 100%;justify-content:center}
   .dock{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,19,34,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
@@ -167,8 +180,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
   <section id="featured" hidden>
     <div class="wrap">
-      <div class="sec-head"><div><h2>โพสต์เด่นจากเพจ</h2><p>ปัดไปทางขวาเพื่อดูโพสต์ถัดไป</p></div></div>
+      <div class="sec-head"><div><h2>โพสต์เด่นจากเพจ</h2><p>กดลูกศรเพื่อดูโพสต์อื่น</p></div></div>
       <div class="rail" id="rail"></div>
+      <div class="ctrl" id="ctrl">
+        <button type="button" id="prev" aria-label="โพสต์ก่อนหน้า">‹</button>
+        <span id="pos"></span>
+        <button type="button" id="next" aria-label="โพสต์ถัดไป">›</button>
+        <button type="button" id="play"></button>
+      </div>
     </div>
   </section>
 
@@ -241,13 +260,53 @@ if (CONFIG.PHONE) document.querySelectorAll('.js-call').forEach(a => { a.href = 
 /* โพสต์เด่น (ฝังจาก review-links.txt) ใช้ iframe ของ Facebook โดยตรง */
 function renderFeatured(items) {
   if (!items.length) return false;
-  const w = Math.min(500, Math.max(320, window.innerWidth - 56));
-  $('rail').innerHTML = items.map(it =>
-    '<div style="width:' + (w + 28) + 'px"><iframe loading="lazy" title="โพสต์จากเพจ Facebook" ' +
-    'src="https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(it.url) + '&show_text=true&width=' + w + '" ' +
-    'width="' + w + '" height="' + it.h + '" style="border:none;overflow:hidden;display:block;border-radius:10px;background:#fff" scrolling="no" frameborder="0" allowfullscreen="true" ' +
-    'allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div>').join('');
+  const rail = $('rail'), DELAY = 6000;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let auto = !still && items.length > 1, visible = false, hover = false, timer;
   $('featured').hidden = false;
+  $('ctrl').hidden = items.length < 2;
+  rail.innerHTML = items.map(() => '<div class="slide"><div class="frame"><iframe loading="lazy" title="โพสต์จากเพจ Facebook" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe></div></div>').join('');
+
+  /* ย่อโพสต์ให้พอดีทั้งความกว้างและความสูงของจอ */
+  let lastW = 0;
+  function fit() {
+    const cw = rail.clientWidth;
+    if (cw === lastW) return;
+    lastW = cw;
+    const w = Math.round(Math.min(500, Math.max(350, cw)));   // Facebook รองรับความกว้างต่ำสุด 350
+    rail.querySelectorAll('.frame').forEach((box, i) => {
+      const it = items[i], f = box.firstChild;
+      const k = Math.min(1, cw / w, Math.max(.7, innerHeight * .72 / it.h));
+      const src = 'https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(it.url) + '&show_text=true&width=' + w;
+      if (f.getAttribute('src') !== src) f.src = src;
+      f.width = w; f.height = it.h; f.style.transform = 'scale(' + k + ')';
+      box.style.width = w * k + 'px'; box.style.height = it.h * k + 'px';
+    });
+  }
+
+  /* เลื่อนสไลด์ */
+  const index = () => Math.round(rail.scrollLeft / (rail.clientWidth + 16));
+  const go = i => rail.scrollTo({ left: ((i + items.length) % items.length) * (rail.clientWidth + 16), behavior: still ? 'auto' : 'smooth' });
+  const label = () => $('pos').textContent = (index() + 1) + ' / ' + items.length;
+  function schedule() {
+    clearInterval(timer);
+    if (auto) timer = setInterval(() => { if (visible && !hover && !document.hidden && $('lb').hidden) go(index() + 1); }, DELAY);
+    $('play').textContent = auto ? 'หยุดเลื่อน' : 'เลื่อนอัตโนมัติ';
+  }
+  const stop = () => { if (auto) { auto = false; schedule(); } };
+  $('prev').onclick = () => { stop(); go(index() - 1); };
+  $('next').onclick = () => { stop(); go(index() + 1); };
+  $('play').onclick = () => { auto = !auto; schedule(); };
+  rail.addEventListener('pointerdown', stop);
+  rail.addEventListener('touchstart', stop, { passive: true });
+  rail.addEventListener('mouseenter', () => hover = true);
+  rail.addEventListener('mouseleave', () => hover = false);
+  // ลูกค้าแตะในโพสต์ (เช่น กดดูวิดีโอ) ให้หยุดเลื่อน
+  addEventListener('blur', () => setTimeout(() => { if (rail.contains(document.activeElement)) stop(); }));
+  rail.addEventListener('scroll', label, { passive: true });
+  addEventListener('resize', () => { fit(); label(); });
+  new IntersectionObserver(e => visible = e[0].isIntersecting, { threshold: .4 }).observe(rail);
+  fit(); label(); schedule();
   return true;
 }
 
